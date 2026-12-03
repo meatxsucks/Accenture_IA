@@ -131,5 +131,14 @@ def test_procesar_mensaje_seguro_no_propaga_excepciones():
 
     assert "no pudimos procesar" in resultado.lower()
 
+def test_clasificacion_vacia_cae_en_la_ruta_por_defecto():
+    modelo_falso = MagicMock(return_value=AIMessage(content=""))
+    cadena = construir_cadena_con_enrutamiento(
+        paso_clasificacion=construir_paso_clasificacion(modelo_falso),
+        cadena_pregunta=RunnableLambda(lambda x: "ruta pregunta"),
+    )
+
+    assert cadena.invoke({"mensaje": ""}) == "ruta pregunta"
+
 if __name__ == "__main__":
     sys.exit(pytest.main([__file__, "-v", "-W", "ignore"]))
