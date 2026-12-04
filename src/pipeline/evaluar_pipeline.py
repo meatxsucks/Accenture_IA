@@ -1,3 +1,7 @@
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parents[1] / "cliente_modular"))
 from cliente import consultar_modelo
 from pipeline_texto import procesar_texto, calcular_precision_cobertura_f1, resumir_metricas
 

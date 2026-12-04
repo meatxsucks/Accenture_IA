@@ -1,12 +1,12 @@
 # Pruebas unitarias del cliente modular
 
-Suite de `pytest` para `src/cliente.py`, en `tests/test_cliente.py`. Usa mocks para simular la API y el paso del tiempo, así que corre en menos de un segundo, sin gastar tokens ni depender del proveedor.
+Suite de `pytest` para `src/cliente_modular/cliente.py`, en `tests/test_cliente.py`. Usa mocks para simular la API y el paso del tiempo, así que corre en menos de un segundo, sin gastar tokens ni depender del proveedor.
 
 ```
 python -m pytest -v
 ```
 
-`pytest.ini` apunta a `src/` para encontrar el módulo, así que se corre desde la raíz del repositorio. Resultado actual: **20 pruebas en verde en 0,09 s**.
+`pytest.ini` apunta a las carpetas de `src/` para encontrar el módulo, así que se corre desde la raíz del repositorio. Resultado actual: **20 pruebas en verde en 0,09 s**.
 
 La última corrida, con cada prueba ejecutada por separado (su comando y su resultado), está en [`resultado-pruebas.txt`](resultado-pruebas.txt). Para regenerarla, con el venv activo:
 

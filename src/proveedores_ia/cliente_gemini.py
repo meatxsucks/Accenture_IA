@@ -10,6 +10,10 @@ from dotenv import load_dotenv
 
 from typing import Callable, Any
 
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parents[1] / "cliente_modular"))
 from cliente_api import armar_peticion, extraer_texto
 
 

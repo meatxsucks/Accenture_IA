@@ -1,5 +1,9 @@
 import json
 
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
 from proveedores_ia.cliente_deepseek import consultar_modelo
 from proveedores_ia.consumir_openrouter_Deepseek import parsear_respuesta_json
 from pipeline_texto import calcular_metricas

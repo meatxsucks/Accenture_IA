@@ -2,10 +2,10 @@
   {
     "consulta": "¿Qué es Python?",
     "referencia": "Python es un lenguaje de programación interpretado.",
-    "respuesta": "Python es un lenguaje de programación de alto nivel, interpretado, de propósito general y con una sintaxis clara y legible que lo hace ideal tanto para principiantes como para expertos en desarrollo web, análisis de datos, inteligencia artificial y automatización.",
-    "precision": 0.175,
+    "respuesta": "Python es un lenguaje de programación de alto nivel, interpretado, de propósito general y con una sintaxis clara y legible.",
+    "precision": 0.35,
     "cobertura": 1.0,
-    "f1": 0.2978723404255319
+    "f1": 0.5185185185185185
   },
   {
     "consulta": "¿Cuál es la capital de Chile?",
@@ -18,7 +18,7 @@
   {
     "consulta": "¿Cuándo se creó Python?",
     "referencia": "Python fue creado en 1991 por Guido van Rossum.",
-    "respuesta": "Python fue creado a finales de la década de 1980 por Guido van Rossum, y su primera versión pública se lanzó en 1991.",
+    "respuesta": "Python fue creado a finales de la década de 1980 por Guido van Rossum y su primera versión pública se lanzó en 1991.",
     "precision": 0.391304347826087,
     "cobertura": 1.0,
     "f1": 0.5625
@@ -42,7 +42,7 @@
   {
     "consulta": "¿Cuál es el río más largo de Sudamérica?",
     "referencia": "El río Amazonas es el más largo de Sudamérica.",
-    "respuesta": "El río más largo de Sudamérica es el Amazonas.",
+    "respuesta": "El río Amazonas es el más largo de Sudamérica.",
     "precision": 1.0,
     "cobertura": 1.0,
     "f1": 1.0
@@ -66,10 +66,10 @@
   {
     "consulta": "¿Qué gas necesitan las plantas para la fotosíntesis?",
     "referencia": "Las plantas necesitan dióxido de carbono para la fotosíntesis.",
-    "respuesta": "Las plantas necesitan dióxido de carbono (CO2) para realizar la fotosíntesis.",
-    "precision": 0.8181818181818182,
+    "respuesta": "Las plantas necesitan dióxido de carbono (CO2) para llevar a cabo la fotosíntesis.",
+    "precision": 0.6923076923076923,
     "cobertura": 1.0,
-    "f1": 0.9
+    "f1": 0.8181818181818181
   },
   {
     "consulta": "¿Cuál es la capital de Argentina?",
@@ -106,15 +106,15 @@
   {
     "consulta": "¿Qué es una lista en Python?",
     "referencia": "Una lista es una colección ordenada y modificable.",
-    "respuesta": "Una lista en Python es una colección ordenada y mutable de elementos, que pueden ser de diferentes tipos, y se define entre corchetes.",
-    "precision": 0.30434782608695654,
-    "cobertura": 0.875,
-    "f1": 0.4516129032258065
+    "respuesta": "Una lista en Python es una estructura de datos ordenada y mutable que puede contener elementos de diferentes tipos.",
+    "precision": 0.3157894736842105,
+    "cobertura": 0.75,
+    "f1": 0.44444444444444436
   },
   {
     "consulta": "¿Cuál es el planeta más grande del sistema solar?",
     "referencia": "Júpiter es el planeta más grande del sistema solar.",
-    "respuesta": "Júpiter es el planeta más grande del sistema solar.",
+    "respuesta": "El planeta más grande del sistema solar es Júpiter.",
     "precision": 1.0,
     "cobertura": 1.0,
     "f1": 1.0
@@ -122,10 +122,10 @@
   {
     "consulta": "¿En qué año comenzó la Segunda Guerra Mundial?",
     "referencia": "La Segunda Guerra Mundial comenzó en 1939.",
-    "respuesta": "La Segunda Guerra Mundial comenzó en 1939.",
-    "precision": 1.0,
+    "respuesta": "La Segunda Guerra Mundial comenzó en el año 1939.",
+    "precision": 0.7777777777777778,
     "cobertura": 1.0,
-    "f1": 1.0
+    "f1": 0.8750000000000001
   },
   {
     "consulta": "¿Cuál es el idioma oficial de Brasil?",
@@ -138,7 +138,7 @@
   {
     "consulta": "¿Quién fue el primer presidente de Estados Unidos?",
     "referencia": "George Washington fue el primer presidente de Estados Unidos.",
-    "respuesta": "El primer presidente de Estados Unidos fue George Washington.",
+    "respuesta": "George Washington fue el primer presidente de Estados Unidos.",
     "precision": 1.0,
     "cobertura": 1.0,
     "f1": 1.0
