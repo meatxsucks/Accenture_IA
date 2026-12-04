@@ -1,0 +1,17 @@
+Fecha: 2026-12-04
+Configuracion: k=3, chunk_size=300, chunk_overlap=50
+
+0.33  1.00  el auto bota humo por el capó
+0.33  1.00  la aguja de temperatura sube mucho
+0.33  1.00  se me pinchó una rueda en la carretera
+0.33  1.00  escuché un estallido y el volante tira para un lado
+0.33  1.00  piso el pedal y el auto no se detiene
+0.33  1.00  cuándo usar el freno de mano
+0.33  1.00  el auto flota sobre un charco grande
+0.33  1.00  manejo con lluvia fuerte y pierdo el control
+0.33  1.00  puedo dejar a mi hijo solo en el auto un rato
+0.33  1.00  hace calor y hay un bebé dentro del auto
+0.00  n/a  se quema un fusible
+0.00  n/a  cómo cambio el aceite
+
+promedio -> precision: 0.278  recall: 1.000
