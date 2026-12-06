@@ -27,3 +27,4 @@ trazas_agente.jsonl
 # Índices vectoriales (se regeneran con los scripts)
 vectorstore/
 chroma_db/
+venv-ACCENTURE/
