@@ -63,19 +63,42 @@ def registrar_consulta(pregunta, persist_directory, k=3):
     return registro
 
 
+ARCHIVO = "registros_latencia_costo.jsonl"
+
+
+def titulo(texto):
+    print("=" * 65)
+    print(texto)
+    print("=" * 65)
+
+
+def guardar(registro):
+    with open(ARCHIVO, "a", encoding="utf-8") as f:
+        f.write(json.dumps(registro, ensure_ascii=False) + "\n")
+
+
 if __name__ == "__main__":
-    # 3 preguntas del conjunto de evaluacion (Bloque 27) con k=3, y la primera otra vez
-    # con k=5: el indice tiene 5 chunks, asi que k=6 devolveria lo mismo que k=5
-    corridas = [
-        ("el auto bota humo por el capó", 3),
-        ("piso el pedal y el auto no se detiene", 3),
-        ("el auto flota sobre un charco grande", 3),
-        ("el auto bota humo por el capó", 5),
+    directorio = os.path.abspath("vectorstore")
+    # 3 preguntas del conjunto de evaluacion (Bloque 27)
+    preguntas = [
+        "el auto bota humo por el capó",
+        "piso el pedal y el auto no se detiene",
+        "el auto flota sobre un charco grande",
     ]
 
-    for pregunta, k in corridas:
-        registro = registrar_consulta(pregunta, persist_directory=os.path.abspath("vectorstore"), k=k)
-        print(json.dumps(registro, indent=2, ensure_ascii=False))
+    titulo("PASO 1: registrando 3 consultas distintas (Como se prueba, chequeo 1)")
+    registros = [registrar_consulta(p, directorio, k=3) for p in preguntas]
+    for r in registros:
+        guardar(r)
+    print(json.dumps(registros, indent=2, ensure_ascii=False))
 
-        with open("registros_latencia_costo.jsonl", "a", encoding="utf-8") as f:
-            f.write(json.dumps(registro, ensure_ascii=False) + "\n")
+    # k=5 y no 6: el indice tiene 5 chunks
+    titulo("PASO 2: misma pregunta con k=3 y k=5 (Como se prueba, chequeo 2)")
+    for k in (3, 5):
+        r = registrar_consulta(preguntas[0], directorio, k=k)
+        guardar(r)
+        print(f"k={k} -> input_tokens: {r['tokens']['input_tokens']}")
+
+    titulo("PASO 3: confirmando el archivo de registros")
+    with open(ARCHIVO, encoding="utf-8") as f:
+        print(f"{ARCHIVO} tiene {sum(1 for _ in f)} lineas (una por corrida)")
