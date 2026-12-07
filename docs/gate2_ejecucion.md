@@ -215,7 +215,24 @@ python src/observabilidad/matriz_riesgos.py      # 7 riesgos; todo ALTO o CRÍTI
 
 - [x] **1. Sin excepciones no capturadas.** `_con_traza` captura todo; lo prueban `test_1` y `test_modelo_caido`.
 - [x] **2. Cada respuesta cita su fuente.** Lo prueban `test_2` y el paso 5.
-  - Riesgo: si DeepSeek omite el código del producto, el código no lo corrige todavía.
+  - La cita la pone el modelo: el prompt v2 (`9cb7b78fc6d2`) se lo exige, y `validar_rag.py` mide que lo cumple (20 de 20, 0 códigos inventados). Además, cada respuesta del servicio trae el campo `fuentes`.
   - Las respuestas que no recomiendan productos (pedir la especialidad, sin contexto confiable, derivación y error) no llevan cita a propósito.
 - [x] **3. Sin PII ni contenido crudo en los logs.** El servicio registra solo `pregunta_len`, nunca el texto. Lo prueba `test_3`: ni el correo ni la consulta completa aparecen en los logs.
 - [x] **4. Supervisión humana real.** `interrupt()` y `Command(resume=...)` en `servicio_rag.py`, sobre el riesgo CRÍTICO; lo prueban `test_4` y `test_rechazo`.
+
+## Autoevaluación
+
+Nota de 0 a 100 por dimensión, según la evidencia de esta guía. El umbral para aprobar es 80 %.
+
+| Dimensión | Peso | Nota | Evidencia | Qué le falta para 100 |
+|---|---|---|---|---|
+| Pipeline RAG funcional | 25 % | 100 | Índice persistido e incremental (paso 3), servicio real de punta a punta (paso 4), `test_1` | — |
+| Recuperación y citación | 15 % | 90 | precision@3 0.333 sobre un techo de 0.367 y recall@3 0.95 (paso 5b); citan un producto real 20 de 20 (paso 5) | Las 20 etiquetas las hicimos nosotros; en 2 casos con 2 productos esperados se recuperó solo 1 |
+| Costo, latencia y checklist operativo | 10 % | 90 | `costo_usd` y `latencia_ms` por consulta (pasos 4 y 5); `verificar_entorno.py` y esta guía como checklist | La clasificación registra el costo, pero no la latencia (`latencia_ms: null`) |
+| Personalización justificada | 15 % | 100 | `docs/decision_personalizacion.md`: puntaje RAG 5, PEFT 3, FT 0, y validación sin RAG vs. con RAG | — |
+| Observabilidad y trazabilidad | 15 % | 95 | Logs JSON, `trace_id` por consulta que se mantiene al reanudar, consumo por etapa (pasos 1 y 4) | En `validar_rag.py` la clasificación queda fuera de la traza (`trace_id: null`); en el servicio sí queda dentro |
+| Seguridad, versionado y gobernanza | 20 % | 95 | Anti-inyección en 3 capas, prompts v1/v2 con huella, `interrupt()` real sobre el riesgo CRÍTICO, matriz de 7 riesgos (pasos 1 y 6) | El riesgo de datos personales enviados al proveedor se mitiga con un proceso (aprobar la retención), no con código |
+
+**Promedio ponderado:** 0,25·100 + 0,15·90 + 0,10·90 + 0,15·100 + 0,15·95 + 0,20·95 = **95,75 %**, sobre el umbral de 80 %.
+
+**Criterios no compensables:** los 4 se cumplen (ver la sección anterior). Ninguno deja el Gate pendiente.
