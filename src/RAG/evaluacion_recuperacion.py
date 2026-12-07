@@ -1,18 +1,16 @@
 # Evaluacion de la recuperacion contra el retriever real (usa Gemini para los embeddings).
-# Uso: python src/RAG/evaluacion_recuperacion.py [k]   (k por defecto 3)
 import os
-import sys
 from datetime import date
 
 from dotenv import load_dotenv
 from langchain_chroma import Chroma
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-from evaluacion_rag import precision_at_k, promediar, recall_at_k
+from evaluacion_rag import precision_at_k, promediar, recall_at_k, titulo
 
 load_dotenv()
 
-K = int(sys.argv[1]) if len(sys.argv) > 1 else 3  # chunks que recupera y que se evaluan
+K = 3  # chunks que recupera y que se evaluan
 
 # -- Paso 1: conjunto de evaluacion, etiquetado leyendo el corpus antes de correr
 # doc0 motor, doc1 neumaticos, doc2 frenos, doc3 aquaplaning, doc4 ninos
@@ -56,20 +54,37 @@ if __name__ == "__main__":
         embedding_function=GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001"),
         persist_directory=os.path.abspath("vectorstore"),
     )
-    print("ids del indice:", vectorstore.get()["ids"])
     if vectorstore._collection.count() == 0:
         raise SystemExit("El indice esta vacio: ejecuta primero python src/RAG/indexar_corpus.py")
-    retriever = vectorstore.as_retriever(search_kwargs={"k": K})
 
-    resultados, precision_promedio, recall_promedio = evaluar_recuperacion(retriever, casos_evaluacion, k=K)
-    print()
-    for r in resultados:
-        print(linea(r))
+    def corrida(k):
+        """Evalua con k chunks e imprime una linea por pregunta y el promedio."""
+        retriever = vectorstore.as_retriever(search_kwargs={"k": k})
+        resultados, p, r = evaluar_recuperacion(retriever, casos_evaluacion, k=k)
+        for fila in resultados:
+            print(linea(fila))
+        print(f"promedio -> precision: {p:.3f}  recall: {r:.3f}")
+        return resultados, p, r
+
+    titulo("PASO 1: tu conjunto de evaluacion (mismo corpus de siempre)")
+    for caso in casos_evaluacion:
+        print(f" {caso['pregunta']!r} -> relevantes: {caso['ids_relevantes'] or '{}'}")
+
+    titulo(f"PASO 2: primera corrida, k={K} (Como se prueba, chequeo 1 de 2)")
+    resultados, precision_promedio, recall_promedio = corrida(K)
+
+    titulo(f"PASO 3: segunda corrida, k={K} otra vez -- debe dar identico")
+    segunda = corrida(K)
+    print("\nIdentico a la primera corrida:", segunda == (resultados, precision_promedio, recall_promedio))
+
+    titulo("PASO 4: tercera corrida, k=5 (Como se prueba, chequeo 2)")
+    _, p5, r5 = corrida(5)
+    print(f"\nrecall subio o se mantuvo (k={K} -> k=5):", r5 >= recall_promedio)
+    print(f"precision bajo o se mantuvo (k={K} -> k=5):", p5 <= precision_promedio)
+
+    # -- Guardar el registro de la corrida con k=3
     promedio = f"promedio -> precision: {precision_promedio:.3f}  recall: {recall_promedio:.3f}"
-    print("\n" + promedio)
-
-    # -- Paso 3: guardar el registro (un archivo por k, para poder comparar)
-    nombre = "resultados_evaluacion.txt" if K == 3 else f"resultados_evaluacion_k{K}.txt"
+    nombre = "resultados_evaluacion.txt"
     with open(nombre, "w", encoding="utf-8") as archivo:
         archivo.write(f"Fecha: {date.today()}\n")
         archivo.write(f"Configuracion: k={K}, chunk_size=300, chunk_overlap=50\n\n")

@@ -13,7 +13,7 @@ load_dotenv()
 tiempos = {}
 
 
-# -- Medir cuanto tarda cada etapa por separado
+# -- Medir cuanto tarda cada etapa
 @contextmanager
 def medir(etapa):
     inicio = time.perf_counter()
@@ -21,7 +21,7 @@ def medir(etapa):
     tiempos[etapa] = time.perf_counter() - inicio
 
 
-# -- Tu indice: el mismo que arma indexar_corpus.py
+
 pregunta = "¿Qué hago si el motor se sobrecalienta?"
 
 embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
@@ -61,7 +61,7 @@ print("  tokens aprox:", aprox_tokens(prompt_con_rag))
 print("\nfactor de crecimiento:", round(len(prompt_con_rag) / len(pregunta), 1), "x")
 
 
-# -- Costo: entrada y salida, cada una con su tarifa
+# -- Costo: entrada y salida
 def calcular_costo(tokens_entrada, tokens_salida, tarifa_entrada_x1000, tarifa_salida_x1000):
     costo_entrada = (tokens_entrada / 1000) * tarifa_entrada_x1000
     costo_salida = (tokens_salida / 1000) * tarifa_salida_x1000
@@ -69,7 +69,7 @@ def calcular_costo(tokens_entrada, tokens_salida, tarifa_entrada_x1000, tarifa_s
 
 
 
-# DeepSeek 4.1 Flash en OpenRouter: $0.0342 / $0.1368 por millon (docs/decision-arquitectura.md, 2026-10-21)
+# DeepSeek 4.1 Flash en OpenRouter: $0.0342 / $0.1368 por millon 
 DEEPSEEK_ENTRADA_X1000 = 0.0342 / 1000
 DEEPSEEK_SALIDA_X1000 = 0.1368 / 1000
 
@@ -83,8 +83,7 @@ print(f"costo con RAG: ${costo_con_rag:.6f}")
 print(f"aumento: {costo_con_rag / costo_sin_rag:.2f}x")
 
 
-# -- Costo por modelo: Gemini solo cobra el embedding de la pregunta (no tiene salida)
-# Gemini Embedding: $0.15 por millon de entrada, nivel pagado (ai.google.dev/gemini-api/docs/pricing, 2026-12-06)
+# -- Costo por modelo: Gemini solo cobra el embedding de la pregunta
 GEMINI_EMBEDDINGS_X1000 = 0.15 / 1000
 
 costo_gemini = calcular_costo(aprox_tokens(pregunta), 0, GEMINI_EMBEDDINGS_X1000, 0)

@@ -17,7 +17,7 @@ def titulo(texto):
     print("=" * 62)
 
 
-# Corpus: guía "¿qué pasa si...?" para emergencias al volante
+# Corpus: guía para emergencias
 corpus = [
     "Si el motor se sobrecalienta: apague el aire acondicionado, encienda la "
     "calefacción y detenga el auto en un lugar seguro. No siga conduciendo y no "
