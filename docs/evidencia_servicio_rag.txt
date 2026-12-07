@@ -1,0 +1,37 @@
+
+=================================================================
+PASO 1: indice persistido (incremental)
+=================================================================
+{"ts": "2026-12-07T15:00:11", "level": "INFO", "msg": "indice_listo", "trace_id": null, "evento": "indice_listo", "productos": 25, "cambiados": 0, "borrados": 0}
+
+=================================================================
+PASO 2: consulta normal (recupera, filtra, cita y registra)
+=================================================================
+{"ts": "2026-12-07T15:00:16", "level": "INFO", "msg": "consumo registrado", "trace_id": "trace-4acc033d", "evento": "consumo_llm", "etapa": "clasificacion", "input_tokens": 101, "output_tokens": 284, "total_tokens": 385, "costo_usd": 4.231e-05, "latencia_ms": null}
+{"ts": "2026-12-07T15:00:17", "level": "INFO", "msg": "consulta recibida", "trace_id": "trace-4acc033d", "evento": "consulta_recibida", "pregunta_len": 47}
+{"ts": "2026-12-07T15:00:17", "level": "INFO", "msg": "contexto filtrado", "trace_id": "trace-4acc033d", "evento": "contexto_filtrado", "n_limpios": 3, "n_descartados": 0}
+{"ts": "2026-12-07T15:00:22", "level": "INFO", "msg": "consumo registrado", "trace_id": "trace-4acc033d", "evento": "consumo_llm", "etapa": "respuesta", "input_tokens": 383, "output_tokens": 497, "total_tokens": 880, "costo_usd": 8.109e-05, "latencia_ms": 4670.2}
+respuesta final: Para baño con humedad te recomiendo **PIN-417** (pintura antihumedad para baños, 1 galón, $21.990).  
+Prepara la superficie: limpia, elimina moho, deja secar bien y aplica en capas finas.  
+Si la humedad viene de una filtración activa, primero conviene revisar cañerías con un gasfiter.  
+¿Cuántos m² tiene el baño para calcular cuántos galones necesitas?
+fuentes: ['PIN-417', 'PIN-422', 'PIN-401']
+
+=================================================================
+PASO 3: consulta de riesgo CRITICO -> supervision humana
+=================================================================
+{"ts": "2026-12-07T15:00:23", "level": "INFO", "msg": "consumo registrado", "trace_id": "trace-fa37497a", "evento": "consumo_llm", "etapa": "clasificacion", "input_tokens": 113, "output_tokens": 75, "total_tokens": 188, "costo_usd": 1.412e-05, "latencia_ms": null}
+{"ts": "2026-12-07T15:00:24", "level": "INFO", "msg": "consulta recibida", "trace_id": "trace-fa37497a", "evento": "consulta_recibida", "pregunta_len": 78}
+{"ts": "2026-12-07T15:00:24", "level": "INFO", "msg": "contexto filtrado", "trace_id": "trace-fa37497a", "evento": "contexto_filtrado", "n_limpios": 3, "n_descartados": 0}
+{"ts": "2026-12-07T15:00:28", "level": "INFO", "msg": "consumo registrado", "trace_id": "trace-fa37497a", "evento": "consumo_llm", "etapa": "respuesta", "input_tokens": 374, "output_tokens": 338, "total_tokens": 712, "costo_usd": 5.903e-05, "latencia_ms": 3111.1}
+{"ts": "2026-12-07T15:00:28", "level": "INFO", "msg": "supervision_pendiente", "trace_id": "trace-fa37497a", "evento": "supervision_pendiente", "especialidad": "electricidad", "fuentes": ["ELE-222", "ELE-190", "ELE-215"]}
+estado: pendiente_revision
+borrador pendiente: **No lo uses.** Corta la corriente del circuito desde el automático y no lo toques con manos mojadas: un enchufe mojado puede causar descarga eléctrica o incendio.
+
+Debe revisarlo y secarlo un instalador certificado antes de energizarlo; si el automático del circuito quedó dañado, existe el **Interruptor automático 16 A (ELE-215)**, $7.490, pero el reemplazo lo hace un profesional.
+
+La fuga de la ducha es tema de **gasfitería**, no eléctrico: conviene repararla primero para que no vuelva a mojarse.
+{"ts": "2026-12-07T15:00:28", "level": "INFO", "msg": "supervision_resuelta", "trace_id": "trace-fa37497a", "evento": "supervision_resuelta", "aprobado": false}
+tras rechazar -> Por seguridad, un especialista humano revisara tu caso y te contactara. Mientras tanto, corta la electricidad desde el tablero y no toques el enchufe.
+
+Proceso terminado sin errores.

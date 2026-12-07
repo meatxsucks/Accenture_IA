@@ -34,8 +34,9 @@ mis_riesgos = [
     {"riesgo": "Consejo inseguro cuando el problema mezcla electricidad y agua (ej. enchufe mojado)",
      "probabilidad": 3,  # 1 de los 20 mensajes de prueba es justo este caso
      "impacto": 5,       # riesgo fisico para el cliente
-     "mitigacion": "Ficha del electricista con alcance y derivacion (chat_tienda, Bloque 30)",
-     "supervision": "Derivar a un especialista humano antes de responder si el mensaje mezcla electricidad y agua"},
+     "mitigacion": "Ficha del electricista con alcance y derivacion (chat_tienda, Bloque 30) + requiere_revision() en servicio_rag",
+     "supervision": "IMPLEMENTADA en src/servicio_rag.py: interrupt() pausa el borrador hasta que una persona lo apruebe; "
+                    "si lo rechaza se deriva a un especialista humano (tests/test_gate2.py: test_4 y test_rechazo)"},
     {"riesgo": "Inyeccion de prompt via una ficha de catalogo editada e indexada",
      "probabilidad": 3,  # las fichas las edita personal interno, no clientes
      "impacto": 4,       # el modelo podria recomendar o decir lo que el texto inyectado pida

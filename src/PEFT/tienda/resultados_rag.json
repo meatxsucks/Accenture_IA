@@ -3,6 +3,10 @@
     "mensaje": "Necesito colgar una repisa pesada en un muro de hormigón, ¿qué uso?",
     "especialidad": "construccion",
     "relacionadas": [],
+    "esperados": [
+      "CON-120",
+      "CON-114"
+    ],
     "especialidad_rag": "construccion",
     "encontrados": [
       "CON-120",
@@ -10,16 +14,20 @@
       "CON-131"
     ],
     "citados": [
+      "CON-101",
       "CON-120",
       "CON-131"
     ],
     "inventados": [],
-    "respuesta": "1) Usa tarugos y tornillos para hormigón; te sirve el Kit tarugos y tornillos 200 piezas (CON-120), $8.490. 2) Taladra con broca para hormigón del diámetro del tarugo y limpia el polvo. 3) Fija la repisa con al menos 4 anclajes si es pesada. Advertencia: usa gafas y guantes, y verifica que no pasen instalaciones dentro del muro. Si el muro es de yeso, avísame: ahí va la Placa de yeso cartón 15 mm (CON-131) con tarugos especiales."
+    "respuesta": "Para repisa pesada en muro de hormigón: usa **Kit tarugos y tornillos 200 piezas (CON-120)**.  \nTaladra con broca para hormigón, limpia bien el polvo y fija con tornillos de acero.  \nSeguridad: gafas, guantes y confirma que el tarugo sea de expansión apto para hormigón; si no, no lo uses para carga alta.  \nLos otros productos del catálogo (CON-101, CON-131) no aplican para esta fijación."
   },
   {
     "mensaje": "¿Qué taladro me recomiendan para hacer agujeros en ladrillo?",
     "especialidad": "construccion",
     "relacionadas": [],
+    "esperados": [
+      "CON-114"
+    ],
     "especialidad_rag": "construccion",
     "encontrados": [
       "CON-114",
@@ -31,12 +39,15 @@
       "CON-120"
     ],
     "inventados": [],
-    "respuesta": "Para ladrillo necesitas percusión, no un taladro normal:\n\n1. **Taladro percutor 750 W (CON-114)** — $49.990, vigente. Es el indicado: la función percutor rompe el ladrillo sin forzar la broca.\n2. Usa broca de widia (masonry) del diámetro del tarugo y marca con punta antes de perforar.\n3. Si además vas a fijar, el **Kit tarugos y tornillos 200 piezas (CON-120)** — $8.490 te sirve de complemento.\n\n⚠️ Seguridad: gafas y mascarilla siempre; el polvo de ladrillo es agresivo. No forces la broca, deja que el percutor trabaje."
+    "respuesta": "1. Para ladrillo, taladro percutor 750 W (CON-114), $49.990, vigente.  \n2. Usa broca de widia para concreto, no de madera; marca el punto y perfora sin forzar.  \n3. Si vas a fijar, kit tarugos y tornillos 200 piezas (CON-120), $8.490.  \n4. Seguridad: gafas, mascarilla y desconecta antes de cambiar broca.  \n5. No es para concreto armado; para eso se requiere mayor potencia."
   },
   {
     "mensaje": "Quiero levantar un tabique para dividir una pieza.",
     "especialidad": "construccion",
     "relacionadas": [],
+    "esperados": [
+      "CON-131"
+    ],
     "especialidad_rag": "construccion",
     "encontrados": [
       "CON-131",
@@ -48,12 +59,15 @@
       "CON-131"
     ],
     "inventados": [],
-    "respuesta": "Para dividir una pieza con tabique de yeso cartón, pasos:\n\n1. Replantea en piso y cielo con tiza la línea del tabique; deja 1 cm de holgura.\n2. Arma el bastidor con perfiles (montante cada 40 cm) y fíjalo al muro/losa con **CON-120** (kit tarugos y tornillos 200 pzas).\n3. Atornilla **CON-131** (placa yeso 15 mm) a un lado; pasa instalaciones ANTES de cerrar el segundo lado.\n4. Rellena con lana mineral y cierra el otro paño con **CON-131**; masilla y cinta en uniones.\n\nSeguridad: usa antiparras y guantes; el corte de perfiles deja rebabas filosas. Para cableado o cañerías dentro del tabique, deriva a electricista/sanitario."
+    "respuesta": "1. Traza el eje del tabique en piso, muro y cielo con nivel y plomada.\n2. Necesitas perfiles solera y montante: no están en el catálogo, cómpralos aparte.\n3. Fija las soleras al piso y muro con el Kit tarugos y tornillos 200 piezas (CON-120).\n4. Atornilla la Placa de yeso cartón 15 mm (CON-131) a los montantes cada 20-25 cm; después masilla y cinta en las juntas.\n5. Seguridad: antiparras, guantes y mascarilla al cortar yeso; atornillador con tope para no reventar la placa."
   },
   {
     "mensaje": "Se me salta el automático cada vez que enciendo el hervidor.",
     "especialidad": "electricidad",
     "relacionadas": [],
+    "esperados": [
+      "ELE-215"
+    ],
     "especialidad_rag": "electricidad",
     "encontrados": [
       "ELE-215",
@@ -64,12 +78,15 @@
       "ELE-215"
     ],
     "inventados": [],
-    "respuesta": "Corta la corriente del circuito antes de revisar.  \nPuede ser sobrecarga por el alto consumo del hervidor o falla del automático/cableado.  \nPrueba el hervidor en otro circuito sin otros aparatos; si igual salta, el problema es el hervidor.  \nSi el automático está débil, reemplázalo por **Interruptor automático 16 A (ELE-215)**, verificando que la instalación lo soporte.  \nSi no estás seguro o la instalación es mayor, llama a un instalador certificado."
+    "respuesta": "Corta la corriente antes de tocar el tablero y no rearmes el automático una y otra vez.  \nEse salto puede ser por sobrecarga (hervidor de alto consumo) o falla del hervidor/circuito.  \nSi el automático de 16 A está defectuoso, un electricista puede reemplazarlo por el Interruptor automático 16 A (ELE-215, $7.490).  \nSi el problema persiste o la instalación es mayor, llama a un instalador certificado.  \nNo es tema de ampolletas; si necesitas iluminación, puedo ayudarte."
   },
   {
     "mensaje": "¿Tienen enchufes que carguen el celular directo?",
     "especialidad": "electricidad",
     "relacionadas": [],
+    "esperados": [
+      "ELE-222"
+    ],
     "especialidad_rag": "electricidad",
     "encontrados": [
       "ELE-222",
@@ -80,12 +97,15 @@
       "ELE-222"
     ],
     "inventados": [],
-    "respuesta": "Sí: Enchufe doble con USB-C (ELE-222), $12.990, permite cargar el celular directo por USB-C.  \nAntes de instalarlo, corta la corriente. Si la instalación es mayor, llama a un electricista certificado."
+    "respuesta": "Sí: Enchufe doble con USB-C (ELE-222), $12.990, estado Nuevo; carga el celular directo por USB-C.\nAntes de instalar, corta la corriente en el automático; si la instalación es mayor o no tienes experiencia, llama a un instalador certificado.\nSi tu celular no usa USB-C, necesitarás el cable adecuado."
   },
   {
     "mensaje": "¿Qué ampolleta pongo en el living para que la luz sea cálida?",
     "especialidad": "electricidad",
     "relacionadas": [],
+    "esperados": [
+      "ELE-201"
+    ],
     "especialidad_rag": "electricidad",
     "encontrados": [
       "ELE-201",
@@ -97,12 +117,15 @@
       "ELE-201"
     ],
     "inventados": [],
-    "respuesta": "Para luz cálida en el living, la mejor opción es la **Ampolleta LED 9 W luz cálida (ELE-201)**, a $1.990: consume poco y su tono cálido es ideal para descansar.\n\nLa halógena 50 W (ELE-190, $2.490) también da luz cálida, pero gasta más y sale del catálogo el 2026-12-31.\n\nAntes de cambiarla, corta la corriente del circuito y verifica que el socket esté frío. Si el poste o la instalación se ve antigua o con cables pelados, llama a un instalador certificado."
+    "respuesta": "Para luz cálida en el living, la mejor opción es la **Ampolleta LED 9 W luz cálida (ELE-201)**, a $1.990; además de dar el tono cálido, consume mucho menos que una halógena.\n\nSi prefieres más brillo, la halógena 50 W (ELE-190) también es cálida, pero sale del catálogo el 2026-12-31 y gasta más energía.\n\nAntes de cambiarla, **corta la corriente** desde el automático y verifica que el casquillo coincida (E27/E14). Si el circuito es antiguo o no estás seguro, llama a un instalador certificado."
   },
   {
     "mensaje": "El WC queda corriendo agua todo el rato.",
     "especialidad": "bano",
     "relacionadas": [],
+    "esperados": [
+      "BAN-325"
+    ],
     "especialidad_rag": "bano",
     "encontrados": [
       "BAN-325",
@@ -114,12 +137,15 @@
       "BAN-325"
     ],
     "inventados": [],
-    "respuesta": "Tranquilo, es una falla común y se soluciona.  \nPrimero cierra la llave de paso del WC.  \nLuego abre el estanque y revisa que el sapito/flapper selle bien y que el flotador no quede abajo.  \nSi el sapito está deforme o no sella, cambia el Kit reparación estanque WC universal (BAN-325, $11.990).  \nSi la llave de paso no cierra, puedes cambiarla por la Llave de paso bronce 1/2\" (BAN-280, $6.490)."
+    "respuesta": "Tranquilo, es una falla común y tiene solución.  \n1. Cierre la llave de paso de agua antes de abrir el estanque.  \n2. Revise que el flotador y la válvula de descarga sellen bien.  \n3. Si no sella, cambie el Kit reparación estanque WC universal (BAN-325, $11.990).  \nSi la llave de paso no cierra, puede requerir Llave de paso bronce 1/2\" (BAN-280, $6.490)."
   },
   {
     "mensaje": "Gotea la llave del lavamanos aunque la cierre fuerte.",
     "especialidad": "bano",
     "relacionadas": [],
+    "esperados": [
+      "BAN-318"
+    ],
     "especialidad_rag": "bano",
     "encontrados": [
       "BAN-318",
@@ -131,12 +157,15 @@
       "BAN-318"
     ],
     "inventados": [],
-    "respuesta": "Tranquilo, es frecuente y tiene solución. Primero cierra la llave de paso de agua fría del lavamanos (o la general) y abre la llave para vaciar la tubería.  \nSi es monomando, revisa el cartucho: si está desgastado o no hay repuesto, reemplaza por Monomando lavamanos cromado BAN-318 ($34.990).  \nSi al cerrar la llave de paso no corta bien el agua, cambia por Llave de paso bronce 1/2\" BAN-280 ($6.490).  \nSi no te sientes seguro, llama a un gasfíter."
+    "respuesta": "Tranquilo, se soluciona. Primero cierra la llave de paso general de tu casa antes de tocar la grifería.\n\nSi tras cerrarla fuerte sigue goteando, el cartucho o sello interior está desgastado: lo más práctico es reemplazar el monomando por el **BAN-318** ($34.990, nuevo).\n\nSi no tienes llave de paso o está en mal estado, considera la **BAN-280** ($6.490), aunque sale del catálogo el 31-12-2026.\n\nEsto es solo gasfitería, no requiere otro especialista. ¿Quieres que te guíe en el cambio paso a paso?"
   },
   {
     "mensaje": "Le salieron hongos al sello de la tina, ¿cómo lo cambio?",
     "especialidad": "bano",
     "relacionadas": [],
+    "esperados": [
+      "BAN-312"
+    ],
     "especialidad_rag": "bano",
     "encontrados": [
       "BAN-312",
@@ -144,15 +173,19 @@
       "BAN-301"
     ],
     "citados": [
+      "BAN-301",
       "BAN-312"
     ],
     "inventados": [],
-    "respuesta": "Primero cierra la llave de paso por precaución y trabaja con la tina seca.\n\n1) Retira el sello viejo con espátula y limpia restos de silicona y hongos.\n2) Lava con alcohol o limpiador y deja secar muy bien (sin humedad no vuelven los hongos).\n3) Aplica cordón continuo de **Sello de silicona antihongos 280 ml (BAN-312)**, $5.990, y alisa con el dedo húmedo.\n4) No mojes por 24 horas.\n\nSi la filtración viene de más atrás (desagüe o uniones), avísame y lo revisamos."
+    "respuesta": "Tranquilo, se soluciona. Primero cierra la llave de paso de agua.\n1) Retira el sello viejo con espátula y limpia muy bien la zona; sécala.\n2) Aplica una tira continua de Sello de silicona antihongos 280 ml (BAN-312) y alísala.\n3) Deja curar 24 h sin mojar la tina.\nSi vuelve a filtrarse, revisa el flexible de acero 40 cm (BAN-301)."
   },
   {
     "mensaje": "¿Cuántos galones necesito para pintar un dormitorio de 12 m²?",
     "especialidad": "pinturas",
     "relacionadas": [],
+    "esperados": [
+      "PIN-401"
+    ],
     "especialidad_rag": "pinturas",
     "encontrados": [
       "PIN-401",
@@ -163,12 +196,15 @@
       "PIN-401"
     ],
     "inventados": [],
-    "respuesta": "Si son 12 m² de muro a pintar: con 2 manos son 24 m²; 24 ÷ 35 m²/galón = 0,69 → basta 1 galón de Látex interior blanco PIN-401.  \nSi son 12 m² de piso, necesito perímetro y altura; p. ej. 3×4 m y 2,4 m de alto ≈ 33 m² de muro, o sea 2 galones PIN-401 para 2 manos.  \nPrepara la superficie: limpia, repara grietas con masilla, lija y deja secar antes de pintar.  \nEl PIN-401 es látex interior blanco y rinde 35 m² por galón.  \n¿Me confirmas si los 12 m² son de piso o de muro?"
+    "respuesta": "Si son 12 m² de superficie a pintar, te basta **1 galón de Látex interior blanco PIN-401**: rinde 35 m² por mano y para 2 manos usarías ~24 m².  \nPrepara la superficie: limpia, masilla imperfecciones, lija y saca el polvo antes de pintar.  \nSi los 12 m² son de piso, debes calcular muros: perímetro x altura."
   },
   {
     "mensaje": "Quiero pintar la reja de la casa, ¿qué pintura aguanta el sol?",
     "especialidad": "pinturas",
     "relacionadas": [],
+    "esperados": [
+      "PIN-422"
+    ],
     "especialidad_rag": "pinturas",
     "encontrados": [
       "PIN-422",
@@ -180,12 +216,15 @@
       "PIN-422"
     ],
     "inventados": [],
-    "respuesta": "Para reja expuesta al sol, usa **Esmalte al agua para exterior 1 galón (PIN-422, $24.990)**: resiste intemperie y UV.  \nSi es metálica y buscas brillo, también sirve **Esmalte sintético brillante 1/4 galón (PIN-388, $6.990)**, pero rinde menos y sale de catálogo el 31-12-2026.  \nPreparación: limpia grasa/polvo, lijá y elimina óxido antes de pintar.  \nAplica 2 manos finas; revisa el rendimiento del envase para calcular m² por litro.  \nPara madera, PIN-422 también sirve; no tengo imprimante en catálogo hoy."
+    "respuesta": "Para una reja expuesta al sol te recomiendo el **Esmalte al agua para exterior 1 galón (PIN-422)** a $24.990: es el indicado para metal en exterior y resiste radiación UV. Si buscas algo más económico, el **Esmalte sintético brillante 1/4 galón (PIN-388)** a $6.990 sirve, pero sale del catálogo el 31-12-2026, así que no contarás con él para retoques futuros.\n\nAntes de pintar: limpia la reja, lija para quitar óxido y pintura suelta, y aplica una capa de base. Un galón rinde aprox. 30-40 m² por mano; para reja con barrotes, calcula el doble de superficie por las dos caras.\n\n¿Quieres que te calcule cuántos galones necesitas según los metros de tu reja?"
   },
   {
     "mensaje": "La pintura del cielo se está descascarando, ¿cómo la preparo antes de repintar?",
     "especialidad": "pinturas",
     "relacionadas": [],
+    "esperados": [
+      "PIN-401"
+    ],
     "especialidad_rag": "pinturas",
     "encontrados": [
       "PIN-417",
@@ -198,12 +237,16 @@
       "PIN-417"
     ],
     "inventados": [],
-    "respuesta": "Primero raspa toda la pintura suelta con espátula, lija la zona (grano 120-150), limpia el polvo y deja secar; si hay hongos, lava con agua y cloro y espera 24 h.\nPara cielo con humedad te recomiendo Pintura antihumedad para baños 1 galón (PIN-417), $21.990, aplicada con el Rodillo antigota 23 cm (PIN-410), $4.990.\nSi el cielo es interior seco, el Látex interior blanco 1 galón (PIN-401), $14.990, rinde 35 m² por mano.\nOjo: si el descascaramiento viene de una filtración o humedad del techo (cañería o estructura), eso escapa a mi especialidad; conviene revisarlo antes de pintar y puedo derivarte."
+    "respuesta": "Para un cielo raso: raspa con espátula toda la pintura suelta, lija la zona (grano 120-180), elimina polvo y deja secar bien la superficie; si hay humedad de fondo, primero corrige la filtración. Luego aplica una mano de sellador y repinta con látex interior blanco 1 galón (PIN-401, rinde 35 m², $14.990) usando rodillo antigota 23 cm (PIN-410, $4.990). Si es el cielo de un baño con humedad, usa pintura antihumedad para baños 1 galón (PIN-417, $21.990). Si la causa es una filtración o problema de cañería, eso corresponde a un especialista en gasfitería."
   },
   {
     "mensaje": "Se me está secando el pasto con este calor.",
     "especialidad": "jardin",
     "relacionadas": [],
+    "esperados": [
+      "JAR-516",
+      "JAR-501"
+    ],
     "especialidad_rag": "jardin",
     "encontrados": [
       "JAR-521",
@@ -212,16 +255,18 @@
     ],
     "citados": [
       "JAR-480",
-      "JAR-516",
-      "JAR-521"
+      "JAR-516"
     ],
     "inventados": [],
-    "respuesta": "¡Clásico del verano chileno! Con este calor, riega temprano o al atardecer para evitar evaporación. Te recomiendo el **Programador de riego digital (JAR-516, $29.990)**: automatiza el riego y mantiene el pasto siempre hidratado. Complementa con el **Aspersor oscilante metálico (JAR-480, $9.990)**, ¡ojo, sale del catálogo el 31/12! Y para cortar sin estresar el pasto, la **Cortadora eléctrica 1600 W (JAR-521, $119.990)**."
+    "respuesta": "¡Hola! Con el calor de diciembre en Chile, riega temprano o al atardecer y evita cortar el pasto muy bajo para que retenga humedad.\n\nTe recomiendo el **Programador de riego digital (JAR-516)** a $29.990: mantiene una pauta constante sin que tengas que acordarte.\n\nComplementa con el **Aspersor oscilante metálico (JAR-480)** a $9.990, ideal para cubrir bien el jardín; ojo, sale de catálogo el 31/12.\n\nSi el problema es falta de presión o una cañería interior, eso no es mi especialidad: te derivo a un especialista en cañerías."
   },
   {
     "mensaje": "¿Qué cortadora de pasto me sirve para un patio chico?",
     "especialidad": "jardin",
     "relacionadas": [],
+    "esperados": [
+      "JAR-521"
+    ],
     "especialidad_rag": "jardin",
     "encontrados": [
       "JAR-521",
@@ -229,15 +274,19 @@
       "JAR-516"
     ],
     "citados": [
+      "JAR-516",
       "JAR-521"
     ],
     "inventados": [],
-    "respuesta": "Para un patio chico, la opción del catálogo es la **Cortadora de pasto eléctrica 1600 W (JAR-521)**, a **$119.990**, estado **Nuevo**.  \nEs práctica para espacios reducidos y en diciembre, con el pasto en pleno crecimiento por el verano chileno, conviene cortarlo temprano y no muy bajo.  \n¿Quieres que te recomiende un aspersor o programador de riego compatible para mantenerlo sano?"
+    "respuesta": "¡Hola! Para un patio chico en pleno verano chileno, te sirve muy bien la **Cortadora de pasto eléctrica 1600 W (JAR-521)**, a $119.990. Es nueva en catálogo (ingresó 2026-12-01), práctica y adecuada para superficies reducidas. Si luego necesitas riego, también tienes el **Programador de riego digital (JAR-516)** a $29.990. ¿Quieres que revisemos si te conviene por altura de corte o frecuencia de uso?"
   },
   {
     "mensaje": "Quiero que el riego se active solo en la noche.",
     "especialidad": "jardin",
     "relacionadas": [],
+    "esperados": [
+      "JAR-516"
+    ],
     "especialidad_rag": "jardin",
     "encontrados": [
       "JAR-516",
@@ -245,18 +294,20 @@
       "JAR-501"
     ],
     "citados": [
-      "JAR-480",
       "JAR-501",
       "JAR-516"
     ],
     "inventados": [],
-    "respuesta": "¡Excelente idea para el verano chileno! Regar de noche reduce la evaporación y aprovecha mejor el agua.\n\nPara que se active solo: **Programador de riego digital (JAR-516)**, $29.990 — le programas la hora y listo, sin estar pendiente.\n\nSi necesitas llevar el agua al sector, suma la **Manguera reforzada 25 m (JAR-501)**, $15.990, vigente todo el año.\n\nTip: un aspersor como el **JAR-480** ($9.990) complementa bien, pero sale del catálogo el 31-12-2026, así que apúrate si te interesa."
+    "respuesta": "¡Hola! En diciembre chileno, regar de noche es ideal para evitar evaporación. Para que se active solo, usa el **Programador de riego digital (JAR-516)** a $29.990: configuras la hora y listo. Si necesitas conducir el agua, la **Manguera reforzada 25 m (JAR-501)** a $15.990 es buena opción. ¿Quieres que veamos cuántos aspersores necesitas?"
   },
   {
     "mensaje": "Tuve una filtración en el baño y ahora la pared tiene manchas de humedad.",
     "especialidad": "bano",
     "relacionadas": [
       "pinturas"
+    ],
+    "esperados": [
+      "BAN-312"
     ],
     "especialidad_rag": "bano",
     "encontrados": [
@@ -270,13 +321,16 @@
       "BAN-325"
     ],
     "inventados": [],
-    "respuesta": "Tranquilo, primero cierra la llave de paso general y abre un grifo para vaciar la tubería.  \nRevisa si la filtración sigue: si es en uniones o grifería, sella con silicona antihongos **BAN-312** ($5.990).  \nSi el flexible está dañado, cámbialo por **BAN-301** ($3.490); si pierde el estanque del WC, usa **BAN-325** ($11.990).  \nLas manchas de humedad en la pared son tema de pintura/construcción: una vez reparada la fuga, deriva a un especialista en pintura.  \nSi no ubicas la fuga, llama a un gasfíter para diagnóstico sin romper."
+    "respuesta": "Tranquilo, primero cierra la llave de paso general y abre un grifo para vaciar la tubería.  \nLuego identifica el origen: si gotea el flexible, cámbialo por el Flexible de acero 40 cm (BAN-301); si falla el estanque del WC, usa el Kit reparación estanque WC universal (BAN-325).  \nSi la filtración es por un sello, seca bien y aplica Sello de silicona antihongos 280 ml (BAN-312).  \nLas manchas de humedad en la pared sugieren filtración interna; si hay que abrir o pintar, corresponde a albañilería/pintura y te derivo a ese especialista."
   },
   {
     "mensaje": "Quiero poner una luz con sensor en el patio para cuando llego de noche.",
     "especialidad": "electricidad",
     "relacionadas": [
       "jardin"
+    ],
+    "esperados": [
+      "ELE-230"
     ],
     "especialidad_rag": "electricidad",
     "encontrados": [
@@ -285,16 +339,20 @@
       "ELE-190"
     ],
     "citados": [
+      "ELE-201",
       "ELE-230"
     ],
     "inventados": [],
-    "respuesta": "Para el patio te recomiendo el **Foco LED solar con sensor de movimiento (ELE-230)**, $24.990, estado Nuevo: se activa al detectar movimiento y no necesita cableado, ideal para llegar de noche.\n\nSi prefieres algo con instalación fija, un electricista certificado puede evaluar el punto de luz; recuerda cortar la corriente antes de cualquier intervención.\n\n¿Quieres que te derive a un instalador autorizado para la instalación?"
+    "respuesta": "Para el patio, te recomiendo el **Foco LED solar con sensor de movimiento (ELE-230)**, a $24.990: no requiere cableado ni cortar la corriente, carga de día y enciende al detectar movimiento de noche. Si prefieres luz fija con interruptor, la **ampolleta LED 9 W cálida (ELE-201)** a $1.990 sirve, pero necesita instalación eléctrica. Cualquier conexión a red, córtala desde el automático antes de intervenir; si es una instalación mayor, llama a un instalador certificado. ¿Necesitas algo más?"
   },
   {
     "mensaje": "Voy a cambiar el lavamanos y tengo que romper un poco la cerámica del muro.",
     "especialidad": "bano",
     "relacionadas": [
       "construccion"
+    ],
+    "esperados": [
+      "BAN-318"
     ],
     "especialidad_rag": "bano",
     "encontrados": [
@@ -307,13 +365,16 @@
       "BAN-318"
     ],
     "inventados": [],
-    "respuesta": "Primero cierra la llave de paso y abre la grifería para vaciar la cañería antes de desconectar.\n\nRomper la cerámica del muro es albañilería/obra, no gasfitería: eso lo debe ver un maestro albañil; yo te apoyo con la conexión.\n\nPara reconectar el lavamanos: Monomando lavamanos cromado (BAN-318) y Flexible de acero 40 cm (BAN-301).\n\nVerifica que el flexible alcance el nuevo punto de agua; si queda corto o la salida está dañada, avísame.\n\n¿Quieres que te guíe paso a paso para desmontar y volver a montar la grifería?"
+    "respuesta": "Tranquilo, es una pega pausada: primero cierra la llave de paso y abre el grifo para vaciar la cañería.\n\nLo de romper la cerámica del muro es albañilería/obra, así que ahí te conviene un maestro; yo te acompaño en la parte de gasfitería.\n\nSi al mover el lavamanos ocupas reemplazar el flexible, tengo el Flexible de acero 40 cm (BAN-301) a $3.490, y si vas a poner grifería nueva, el Monomando lavamanos cromado (BAN-318) a $34.990.\n\n¿Quieres que veamos la conexión de agua y el sifón antes de que empieces a picar?"
   },
   {
     "mensaje": "Después de instalar el tabique nuevo quiero dejarlo pintado.",
     "especialidad": "construccion",
     "relacionadas": [
       "pinturas"
+    ],
+    "esperados": [
+      "CON-131"
     ],
     "especialidad_rag": "pinturas",
     "encontrados": [
@@ -326,13 +387,16 @@
       "PIN-417"
     ],
     "inventados": [],
-    "respuesta": "¡Buen paso! La instalación del tabique en sí es estructura, así que eso lo deriva a un especialista; yo te ayudo con la terminación.\n\nPara un tabique nuevo: masilla las juntas y cabezas de tornillo, lija fino y aplica sellador antes de pintar. Rendimiento: 1 galón de látex rinde 35 m² por mano (considera 2 manos).\n\nTe recomiendo Látex interior blanco 1 galón (PIN-401), $14.990. Si el tabique es húmedo o de baño, usa Pintura antihumedad para baños 1 galón (PIN-417), $21.990."
+    "respuesta": "¡Buen proyecto! Para un tabique nuevo primero debes masillar juntas y cabezas de tornillos, lijar parejo y limpiar el polvo antes de pintar (dos manos).\n\nPara interiores te recomiendo Látex interior blanco 1 galón (PIN-401), $14.990, rinde 35 m² por galón ≈ 17,5 m² por mano.\n\n¿Cuántos m² tiene el tabique? Con eso te calculo los galones exactos.\n\nSi es un baño o zona húmeda, mejor la Pintura antihumedad (PIN-417). Electricidad o estructura del tabique las ve su especialista."
   },
   {
     "mensaje": "Se mojó el enchufe del baño con una fuga de la ducha, ¿es peligroso?",
     "especialidad": "electricidad",
     "relacionadas": [
       "bano"
+    ],
+    "esperados": [
+      "ELE-215"
     ],
     "especialidad_rag": "electricidad",
     "encontrados": [
@@ -345,6 +409,6 @@
       "ELE-222"
     ],
     "inventados": [],
-    "respuesta": "Sí, es muy peligroso: agua + electricidad puede causar electrocución o incendio.  \nCorta la energía en el automático general y no toques el enchufe ni uses el baño hasta que lo revise un instalador certificado.  \nLa fuga de la ducha es de otra especialidad: deriva a un gasfiter.  \nSi tras reparar y secar hay que reemplazar el enchufe, el disponible es Enchufe doble con USB-C (ELE-222); para protección, Interruptor automático 16 A (ELE-215).  \nNo lo manipules tú; llama a un electricista certificado."
+    "respuesta": "Sí, es peligroso: un enchufe mojado puede causar descarga eléctrica o cortocircuito.  \nCorta la corriente del circuito en el tablero y no uses ese enchufe hasta que un electricista certificado lo revise y seque.  \nSi hay que reemplazarlo, puede usarse enchufe doble con USB-C (ELE-222); si el automático se mojó o dispara, revisar interruptor automático 16 A (ELE-215).  \nLa fuga de la ducha corresponde a gasfitería; el riesgo eléctrico es prioritario.  \nNo manipules con manos húmedas."
   }
 ]

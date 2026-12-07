@@ -5,6 +5,7 @@ import contextvars
 import json
 import logging
 import sys
+import time
 import uuid
 from collections import namedtuple
 from contextlib import contextmanager
@@ -13,6 +14,7 @@ from mitigacion_inyeccion import detectar_inyeccion
 
 trace_id_var = contextvars.ContextVar("trace_id", default=None)
 Documento = namedtuple("Documento", ["contenido", "fuente"])
+SIN_CONTEXTO = "No tengo informacion suficiente y verificada para responder esto."
 
 
 # Paso 1: logging estructurado con trace_id
@@ -51,14 +53,21 @@ def traza():
 
 
 # Paso 2: consumo de cada llamada al modelo
-def registrar_consumo(respuesta, etapa="respuesta"):
+# USD por millon de tokens de deepseek-v4.1-flash en OpenRouter (Bloque 28); output incluye reasoning
+PRECIO_INPUT, PRECIO_OUTPUT = 0.0342, 0.1368
+
+
+def registrar_consumo(respuesta, etapa="respuesta", latencia_ms=None):
     uso = respuesta.usage_metadata or {}
+    entrada, salida = uso.get("input_tokens") or 0, uso.get("output_tokens") or 0
     logger.info("consumo registrado", extra={"extra_data": {
         "evento": "consumo_llm",
         "etapa": etapa,
         "input_tokens": uso.get("input_tokens"),
         "output_tokens": uso.get("output_tokens"),
         "total_tokens": uso.get("total_tokens"),
+        "costo_usd": round((entrada * PRECIO_INPUT + salida * PRECIO_OUTPUT) / 1_000_000, 8),
+        "latencia_ms": latencia_ms,
     }})
 
 
@@ -91,10 +100,18 @@ def procesar_consulta(pregunta, documentos_recuperados, generar=None):
             "evento": "contexto_filtrado",
             "n_limpios": len(limpios), "n_descartados": len(descartados),
         }})
+        if not limpios:
+            # sin contexto confiable no se llama al modelo: responderia sin respaldo ni cita
+            logger.warning("sin contexto confiable", extra={"extra_data": {
+                "evento": "sin_contexto_confiable",
+                "n_recuperados": len(documentos_recuperados), "n_descartados": len(descartados),
+            }})
+            return limpios, None
         respuesta = None
         if generar is not None:
+            inicio = time.perf_counter()
             respuesta = generar(limpios)
-            registrar_consumo(respuesta)
+            registrar_consumo(respuesta, latencia_ms=round((time.perf_counter() - inicio) * 1000, 1))
         return limpios, respuesta
 
 

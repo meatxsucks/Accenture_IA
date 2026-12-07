@@ -29,6 +29,23 @@ for nombre, libreria, clave in PROVEEDORES:
 
     print(f"{nombre:<23} {libreria_txt:<32} {clave_txt}")
 
+# servicio del Gate 2 (src/servicio_rag.py): grafo con supervision e indice persistido
+for libreria in ("langgraph", "langchain-chroma"):
+    try:
+        print(f"{'Servicio Gate 2':<23} {libreria} {version(libreria)}")
+    except PackageNotFoundError:
+        print(f"{'Servicio Gate 2':<23} FALTA {libreria} (pip install -r requirements.txt)")
+        problemas += 1
+
+# indice de la tienda: se lee sin embeddings, asi que no llama a ninguna API
+VECTORSTORE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "vectorstore")
+try:
+    import chromadb
+    total = chromadb.PersistentClient(path=VECTORSTORE).get_collection("tienda").count()
+    print(f"{'Indice tienda':<23} {total} productos en vectorstore/")
+except Exception:  # no es un problema: el paso 3 del Gate 2 lo crea
+    print(f"{'Indice tienda':<23} aun no existe: python src/PEFT/tienda/indexar_tienda.py")
+
 if problemas:
     raise SystemExit(f"\nEntorno con problemas: {problemas}")
 print("\nEntorno OK")

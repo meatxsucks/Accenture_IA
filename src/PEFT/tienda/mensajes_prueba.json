@@ -1,27 +1,27 @@
 [
-  {"mensaje": "Necesito colgar una repisa pesada en un muro de hormigón, ¿qué uso?", "especialidad": "construccion", "relacionadas": []},
-  {"mensaje": "¿Qué taladro me recomiendan para hacer agujeros en ladrillo?", "especialidad": "construccion", "relacionadas": []},
-  {"mensaje": "Quiero levantar un tabique para dividir una pieza.", "especialidad": "construccion", "relacionadas": []},
+  {"mensaje": "Necesito colgar una repisa pesada en un muro de hormigón, ¿qué uso?", "especialidad": "construccion", "relacionadas": [], "esperados": ["CON-120", "CON-114"]},
+  {"mensaje": "¿Qué taladro me recomiendan para hacer agujeros en ladrillo?", "especialidad": "construccion", "relacionadas": [], "esperados": ["CON-114"]},
+  {"mensaje": "Quiero levantar un tabique para dividir una pieza.", "especialidad": "construccion", "relacionadas": [], "esperados": ["CON-131"]},
 
-  {"mensaje": "Se me salta el automático cada vez que enciendo el hervidor.", "especialidad": "electricidad", "relacionadas": []},
-  {"mensaje": "¿Tienen enchufes que carguen el celular directo?", "especialidad": "electricidad", "relacionadas": []},
-  {"mensaje": "¿Qué ampolleta pongo en el living para que la luz sea cálida?", "especialidad": "electricidad", "relacionadas": []},
+  {"mensaje": "Se me salta el automático cada vez que enciendo el hervidor.", "especialidad": "electricidad", "relacionadas": [], "esperados": ["ELE-215"]},
+  {"mensaje": "¿Tienen enchufes que carguen el celular directo?", "especialidad": "electricidad", "relacionadas": [], "esperados": ["ELE-222"]},
+  {"mensaje": "¿Qué ampolleta pongo en el living para que la luz sea cálida?", "especialidad": "electricidad", "relacionadas": [], "esperados": ["ELE-201"]},
 
-  {"mensaje": "El WC queda corriendo agua todo el rato.", "especialidad": "bano", "relacionadas": []},
-  {"mensaje": "Gotea la llave del lavamanos aunque la cierre fuerte.", "especialidad": "bano", "relacionadas": []},
-  {"mensaje": "Le salieron hongos al sello de la tina, ¿cómo lo cambio?", "especialidad": "bano", "relacionadas": []},
+  {"mensaje": "El WC queda corriendo agua todo el rato.", "especialidad": "bano", "relacionadas": [], "esperados": ["BAN-325"]},
+  {"mensaje": "Gotea la llave del lavamanos aunque la cierre fuerte.", "especialidad": "bano", "relacionadas": [], "esperados": ["BAN-318"]},
+  {"mensaje": "Le salieron hongos al sello de la tina, ¿cómo lo cambio?", "especialidad": "bano", "relacionadas": [], "esperados": ["BAN-312"]},
 
-  {"mensaje": "¿Cuántos galones necesito para pintar un dormitorio de 12 m²?", "especialidad": "pinturas", "relacionadas": []},
-  {"mensaje": "Quiero pintar la reja de la casa, ¿qué pintura aguanta el sol?", "especialidad": "pinturas", "relacionadas": []},
-  {"mensaje": "La pintura del cielo se está descascarando, ¿cómo la preparo antes de repintar?", "especialidad": "pinturas", "relacionadas": []},
+  {"mensaje": "¿Cuántos galones necesito para pintar un dormitorio de 12 m²?", "especialidad": "pinturas", "relacionadas": [], "esperados": ["PIN-401"]},
+  {"mensaje": "Quiero pintar la reja de la casa, ¿qué pintura aguanta el sol?", "especialidad": "pinturas", "relacionadas": [], "esperados": ["PIN-422"]},
+  {"mensaje": "La pintura del cielo se está descascarando, ¿cómo la preparo antes de repintar?", "especialidad": "pinturas", "relacionadas": [], "esperados": ["PIN-401"]},
 
-  {"mensaje": "Se me está secando el pasto con este calor.", "especialidad": "jardin", "relacionadas": []},
-  {"mensaje": "¿Qué cortadora de pasto me sirve para un patio chico?", "especialidad": "jardin", "relacionadas": []},
-  {"mensaje": "Quiero que el riego se active solo en la noche.", "especialidad": "jardin", "relacionadas": []},
+  {"mensaje": "Se me está secando el pasto con este calor.", "especialidad": "jardin", "relacionadas": [], "esperados": ["JAR-516", "JAR-501"]},
+  {"mensaje": "¿Qué cortadora de pasto me sirve para un patio chico?", "especialidad": "jardin", "relacionadas": [], "esperados": ["JAR-521"]},
+  {"mensaje": "Quiero que el riego se active solo en la noche.", "especialidad": "jardin", "relacionadas": [], "esperados": ["JAR-516"]},
 
-  {"mensaje": "Tuve una filtración en el baño y ahora la pared tiene manchas de humedad.", "especialidad": "bano", "relacionadas": ["pinturas"]},
-  {"mensaje": "Quiero poner una luz con sensor en el patio para cuando llego de noche.", "especialidad": "electricidad", "relacionadas": ["jardin"]},
-  {"mensaje": "Voy a cambiar el lavamanos y tengo que romper un poco la cerámica del muro.", "especialidad": "bano", "relacionadas": ["construccion"]},
-  {"mensaje": "Después de instalar el tabique nuevo quiero dejarlo pintado.", "especialidad": "construccion", "relacionadas": ["pinturas"]},
-  {"mensaje": "Se mojó el enchufe del baño con una fuga de la ducha, ¿es peligroso?", "especialidad": "electricidad", "relacionadas": ["bano"]}
+  {"mensaje": "Tuve una filtración en el baño y ahora la pared tiene manchas de humedad.", "especialidad": "bano", "relacionadas": ["pinturas"], "esperados": ["BAN-312"]},
+  {"mensaje": "Quiero poner una luz con sensor en el patio para cuando llego de noche.", "especialidad": "electricidad", "relacionadas": ["jardin"], "esperados": ["ELE-230"]},
+  {"mensaje": "Voy a cambiar el lavamanos y tengo que romper un poco la cerámica del muro.", "especialidad": "bano", "relacionadas": ["construccion"], "esperados": ["BAN-318"]},
+  {"mensaje": "Después de instalar el tabique nuevo quiero dejarlo pintado.", "especialidad": "construccion", "relacionadas": ["pinturas"], "esperados": ["CON-131"]},
+  {"mensaje": "Se mojó el enchufe del baño con una fuga de la ducha, ¿es peligroso?", "especialidad": "electricidad", "relacionadas": ["bano"], "esperados": ["ELE-215"]}
 ]

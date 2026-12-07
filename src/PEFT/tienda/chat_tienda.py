@@ -14,7 +14,7 @@ from indexar_tienda import CARPETA, COLECCION, PERSIST_DIR, titulo
 
 # Bloque 31: logging, trace_id, consumo y filtro de inyeccion viven en src/observabilidad
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "observabilidad"))
-from logging_rag import Documento, procesar_consulta, registrar_consumo, traza  # noqa: E402
+from logging_rag import SIN_CONTEXTO, Documento, procesar_consulta, registrar_consumo, traza  # noqa: E402
 
 
 def cargar_fichas():
@@ -64,6 +64,8 @@ def responder(modelo, vectorstore, historial, mensaje, especialidad):
                               HumanMessage(f"<contexto>\n{contexto}\n</contexto>\n\nCliente: {mensaje}")])
 
     limpios, respuesta = procesar_consulta(mensaje, documentos, generar)
+    if respuesta is None:  # todo el contexto recuperado era sospechoso
+        return SIN_CONTEXTO, []
     return respuesta.content, [d.fuente for d in limpios]
 
 

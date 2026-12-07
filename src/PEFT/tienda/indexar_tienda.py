@@ -2,6 +2,7 @@
 # con metadata {especialidad, codigo, estado} para poder filtrar por especialidad.
 # Cuando cambie el catalogo: edita especialistas/*.md y vuelve a correr este script.
 import glob
+import hashlib
 import os
 
 from dotenv import load_dotenv
@@ -12,7 +13,8 @@ from langchain_google_genai import GoogleGenerativeAIEmbeddings
 load_dotenv()
 
 CARPETA = os.path.join(os.path.dirname(__file__), "especialistas")
-PERSIST_DIR = os.path.abspath("vectorstore")
+# vectorstore/ en la raiz del repo, sin depender de la carpeta desde donde se ejecute
+PERSIST_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "vectorstore"))
 COLECCION = "tienda"
 
 
@@ -36,8 +38,28 @@ def leer_catalogo(ruta):
             estado = estado.replace("**", "")
             texto = f"{producto} ({codigo}). Precio {precio}. Estado: {estado}. Especialidad: {especialidad}."
             docs.append(Document(page_content=texto,
-                                 metadata={"especialidad": especialidad, "codigo": codigo, "estado": estado}))
+                                 metadata={"especialidad": especialidad, "codigo": codigo, "estado": estado,
+                                           "huella": hashlib.sha256(texto.encode("utf-8")).hexdigest()[:12]}))
     return docs
+
+
+def leer_todo():
+    return [d for r in sorted(glob.glob(os.path.join(CARPETA, "*.md"))) for d in leer_catalogo(r)]
+
+
+def actualizar_indice(vectorstore, docs):
+    """Actualizacion incremental (Bloque 25): solo embebe productos nuevos o cambiados
+    (huella distinta) y borra los que salieron del catalogo. Ids = codigo de producto."""
+    guardado = vectorstore.get(include=["metadatas"])
+    huellas = {i: (m or {}).get("huella") for i, m in zip(guardado["ids"], guardado["metadatas"])}
+    actuales = {d.metadata["codigo"]: d for d in docs}
+    sobran = [i for i in huellas if i not in actuales]
+    cambiados = [d for c, d in actuales.items() if huellas.get(c) != d.metadata["huella"]]
+    if sobran:
+        vectorstore.delete(ids=sobran)
+    if cambiados:
+        vectorstore.add_documents(cambiados, ids=[d.metadata["codigo"] for d in cambiados])  # upsert
+    return len(cambiados), len(sobran)
 
 
 if __name__ == "__main__":
@@ -55,17 +77,11 @@ if __name__ == "__main__":
         raise SystemExit('Falta GEMINI_API_KEY. Definela en tu archivo ".env" y vuelve a ejecutar.')
     embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
-    titulo("PASO 2: indexar en Chroma (esto llama a la API)")
-    # se borra la coleccion antes, para que los productos que salieron del catalogo no queden
-    Chroma(collection_name=COLECCION, embedding_function=embeddings,
-           persist_directory=PERSIST_DIR).delete_collection()
-    vectorstore = Chroma.from_documents(
-        documents=docs,
-        embedding=embeddings,
-        ids=[d.metadata["codigo"] for d in docs],
-        collection_name=COLECCION,
-        persist_directory=PERSIST_DIR,
-    )
+    titulo("PASO 2: actualizar el indice en Chroma (solo lo nuevo o cambiado llama a la API)")
+    vectorstore = Chroma(collection_name=COLECCION, embedding_function=embeddings,
+                         persist_directory=PERSIST_DIR)
+    cambiados, borrados = actualizar_indice(vectorstore, docs)
+    print(f"{cambiados} productos nuevos o cambiados, {borrados} borrados del catalogo")
     print(f"{vectorstore._collection.count()} chunks en la coleccion '{COLECCION}'")
 
     titulo("PASO 3: busqueda de prueba filtrada por especialidad")

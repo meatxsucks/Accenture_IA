@@ -1,0 +1,108 @@
+{
+  "k": 5,
+  "precision": 0.22,
+  "recall": 1.0,
+  "techo_precision": 0.22,
+  "casos": [
+    {
+      "pregunta": "Necesito colgar una repisa pesada en un ",
+      "precision": 0.4,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "¿Qué taladro me recomiendan para hacer a",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "Quiero levantar un tabique para dividir ",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "Se me salta el automático cada vez que e",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "¿Tienen enchufes que carguen el celular ",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "¿Qué ampolleta pongo en el living para q",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "El WC queda corriendo agua todo el rato.",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "Gotea la llave del lavamanos aunque la c",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "Le salieron hongos al sello de la tina, ",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "¿Cuántos galones necesito para pintar un",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "Quiero pintar la reja de la casa, ¿qué p",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "La pintura del cielo se está descascaran",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "Se me está secando el pasto con este cal",
+      "precision": 0.4,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "¿Qué cortadora de pasto me sirve para un",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "Quiero que el riego se active solo en la",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "Tuve una filtración en el baño y ahora l",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "Quiero poner una luz con sensor en el pa",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "Voy a cambiar el lavamanos y tengo que r",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "Después de instalar el tabique nuevo qui",
+      "precision": 0.2,
+      "recall": 1.0
+    },
+    {
+      "pregunta": "Se mojó el enchufe del baño con una fuga",
+      "precision": 0.2,
+      "recall": 1.0
+    }
+  ]
+}
