@@ -219,9 +219,3 @@ python src/observabilidad/matriz_riesgos.py      # 7 riesgos; todo ALTO o CRÍTI
   - Las respuestas que no recomiendan productos (pedir la especialidad, sin contexto confiable, derivación y error) no llevan cita a propósito.
 - [x] **3. Sin PII ni contenido crudo en los logs.** El servicio registra solo `pregunta_len`, nunca el texto. Lo prueba `test_3`: ni el correo ni la consulta completa aparecen en los logs.
 - [x] **4. Supervisión humana real.** `interrupt()` y `Command(resume=...)` en `servicio_rag.py`, sobre el riesgo CRÍTICO; lo prueban `test_4` y `test_rechazo`.
-
-## Pendientes antes de entregar
-
-1. Exigir la cita en `n_entregar`: si la respuesta no menciona ninguna fuente, agregarla.
-2. Actualizar el README.
-3. Anotar la autoevaluación final (promedio ponderado).
