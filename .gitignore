@@ -28,3 +28,6 @@ trazas_agente.jsonl
 vectorstore/
 chroma_db/
 venv-ACCENTURE/
+
+# Bloque 34: carpeta de practica de la revision cruzada
+practica_revision/
