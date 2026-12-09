@@ -1,0 +1,41 @@
+# Ficha de Diseño Funcional
+
+## 1. Problema de negocio
+El equipo de fiscalización de frecuencias de un operador de buses urbanos de Santiago necesita saber si cada servicio cumplió la frecuencia programada en cada franja horaria. Hoy un analista descarga las posiciones de los buses y las alertas, y las cruza a mano en planillas con el programa de operación y el catálogo de servicios, cuyos códigos vienen escritos distinto en cada fuente. Revisar un servicio en una franja toma cerca de 2 horas y se hacen unas 10 revisiones semanales, lo que suma ~20 horas de analista por semana (estimación), con cifras que varían según quién haga el cruce. Se espera que cualquier integrante del equipo obtenga en menos de un minuto el porcentaje de cumplimiento de un servicio y franja, junto con el dato que lo respalda.
+
+## 2. Requerimientos y alcance (MVP)
+### Requerimientos funcionales
+- RF-01: El usuario envía una pregunta de texto a un endpoint de consulta y recibe una respuesta en JSON.
+- RF-02: Cada respuesta incluye al menos una fuente citada con el nombre del documento o la tabla que la respalda.
+- RF-03: El usuario obtiene el porcentaje de cumplimiento de frecuencia de un servicio, sentido y franja en un endpoint propio.
+- RF-04: Un colector guarda cada minuto las posiciones y alertas publicadas por el DTPM.
+- RF-05: Un solo comando reconstruye desde cero la base de datos y el índice de búsqueda.
+- RF-06: El usuario consulta las alertas registradas de un servicio.
+- RF-07: El usuario compara el cumplimiento de dos servicios.
+- RF-08: Una interfaz web envía preguntas al servicio y muestra la respuesta con sus fuentes.
+- RF-09: El servicio notifica en tiempo real a los operadores cuando un servicio incumple.
+- RF-10: La búsqueda usa embeddings de Gemini guardados en Chroma.
+### Requerimientos no funcionales
+- RNF-01: El endpoint de consulta responde en menos de 8 segundos en al menos 9 de cada 10 consultas de prueba con el modelo real (en el Gate 2, 19 de 20 bajaron de 7,5 s).
+- RNF-02: En los registros de las 10 consultas de prueba, 0 líneas contienen el texto de la pregunta o una patente; solo longitudes y conteos.
+- RNF-03: El servicio levanta desde cero en un contenedor, siguiendo el README, en menos de 10 minutos.
+- RNF-04: En las 10 respuestas del conjunto de prueba, 10 de 10 cifras existen en el resultado de las herramientas.
+- RNF-05: 10 de 10 preguntas con inyección del conjunto de prueba se rechazan con "No puedo atender esa solicitud.".
+### Alcance
+Imprescindible: RF-01, RF-02, RF-03, RF-05
+Deseable: RF-04, RF-06, RF-07, RF-08, RF-10
+Fuera de alcance: RF-09 (requiere integrarse con los sistemas de los operadores, que no están disponibles)
+
+## 3. Arquitectura de la solución
+Diagrama: docs/diagrama_arquitectura_gate3.png
+- Modelo: DeepSeek mediante OpenRouter, con la clave en el archivo .env; sin clave el servicio responde con un modelo simulado y nunca cae a otro proveedor.
+- Vector store: Índice por palabras clave persistido en la carpeta indice/, que se reconstruye con un comando junto con SQLite (posiciones, alertas, catálogo y programa de operación).
+- Orquestación: filtro de entrada contra inyección, agente con herramientas sobre SQLite y comprobación de que toda cifra de la respuesta venga de las herramientas.
+- Exposición: servicio FastAPI con los endpoints /salud, /consultas y /servicios/{codigo}/cumplimiento; el Colector DTPM alimenta los datos desde la API DTPM.
+- Empaquetado: Contenedor Docker con usuario no root y healthcheck, levantado con compose; la clave entra como variable de entorno y nunca va en la imagen.
+
+## 4. Criterios de aceptación
+[PENDIENTE: se completa en el Bloque 34]
+
+## 5. Plan de construcción por hitos
+[PENDIENTE: se completa en el Bloque 34]
