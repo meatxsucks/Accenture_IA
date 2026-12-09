@@ -1,5 +1,4 @@
-# Bloque 31: instrumenta el flujo RAG con logging estructurado, trace_id por consulta,
-# registro de consumo y filtro de inyeccion sobre el contexto recuperado.
+# Registro de consumo y filtro de inyeccion sobre el contexto recuperado.
 # Lo usa src/PEFT/tienda/chat_tienda.py; al correrlo solo, muestra la demo sin API.
 import contextvars
 import json

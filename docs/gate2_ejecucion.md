@@ -227,7 +227,7 @@ Nota de 0 a 100 por dimensión, según la evidencia de esta guía. El umbral par
 | Dimensión | Peso | Nota | Evidencia | Qué le falta para 100 |
 |---|---|---|---|---|
 | Pipeline RAG funcional | 25 % | 100 | Índice persistido e incremental (paso 3), servicio real de punta a punta (paso 4), `test_1` | — |
-| Recuperación y citación | 15 % | 90 | precision@3 0.333 sobre un techo de 0.367 y recall@3 0.95 (paso 5b); citan un producto real 20 de 20 (paso 5) | Las 20 etiquetas las hicimos nosotros; en 2 casos con 2 productos esperados se recuperó solo 1 |
+| Recuperación y citación | 15 % | 90 | precision@3 0.333 sobre un techo de 0.367 y recall@3 0.95 (paso 5b); citan un producto real 20 de 20 (paso 5) | Las 20 etiquetas fueron creadas a mano; en 2 casos con 2 productos esperados se recuperó solo 1 |
 | Costo, latencia y checklist operativo | 10 % | 90 | `costo_usd` y `latencia_ms` por consulta (pasos 4 y 5); `verificar_entorno.py` y esta guía como checklist | La clasificación registra el costo, pero no la latencia (`latencia_ms: null`) |
 | Personalización justificada | 15 % | 100 | `docs/decision_personalizacion.md`: puntaje RAG 5, PEFT 3, FT 0, y validación sin RAG vs. con RAG | — |
 | Observabilidad y trazabilidad | 15 % | 95 | Logs JSON, `trace_id` por consulta que se mantiene al reanudar, consumo por etapa (pasos 1 y 4) | En `validar_rag.py` la clasificación queda fuera de la traza (`trace_id: null`); en el servicio sí queda dentro |
