@@ -30,7 +30,6 @@ def campos_documentados():
     return True, "todos los campos tienen descripcion"
 
 
-# CA-01 a CA-04 de docs/ficha_diseno_funcional.md (CA-05, el 404, va en la leccion de errores)
 def ca_01():
     r = cliente.post("/consultas", json={"pregunta": PREGUNTA})
     ok = r.status_code == 200 and set(r.json()) == {"respuesta", "fuentes"}
@@ -60,6 +59,12 @@ def ca_04():
     return r.json()["porcentaje"] == 80.0, f"porcentaje: {r.json()['porcentaje']}"
 
 
+def ca_05():
+    r = cliente.get("/servicios/X99/cumplimiento")
+    ok = r.status_code == 404 and r.json()["codigo"] == "no_encontrado"
+    return ok, f"estado {r.status_code}, codigo {r.json()['codigo']}"
+
+
 COMPROBACIONES = [
     ("DOC-1", "documentacion en /docs", docs_navegables),
     ("DOC-2", "campos documentados", campos_documentados),
@@ -67,6 +72,7 @@ COMPROBACIONES = [
     ("CA-02", "fuente programa_operacion y un porcentaje", ca_02),
     ("CA-03", "servicio inexistente: no inventa", ca_03),
     ("CA-04", "cumplimiento del 506 ida en punta manana", ca_04),
+    ("CA-05", "servicio inexistente: 404 no_encontrado", ca_05),
 ]
 
 

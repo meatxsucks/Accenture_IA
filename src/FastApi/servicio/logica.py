@@ -16,7 +16,7 @@ SERVICIOS = {servicio for servicio, _, _ in SALIDAS}
 def cumplimiento(servicio, sentido, franja):
     salidas = SALIDAS.get((servicio, sentido, franja))
     if salidas is None:
-        return None, []
+        return None
     porcentaje = round(100 * salidas["observadas"] / salidas["programadas"], 1)
     return porcentaje, FUENTES
 
@@ -28,9 +28,10 @@ def responder(pregunta):
         return "No encuentro ese servicio en el catalogo.", []
     sentido = "regreso" if "regreso" in texto else "ida"
     franja = "punta_tarde" if "tarde" in texto else "punta_manana"
-    porcentaje, fuentes = cumplimiento(codigos[0], sentido, franja)
-    if porcentaje is None:
+    resultado = cumplimiento(codigos[0], sentido, franja)
+    if resultado is None:
         return "No encuentro datos de ese servicio en esa franja.", []
+    porcentaje, fuentes = resultado
     return (
         f"El servicio {codigos[0]} ({sentido}, {franja}) cumplio el "
         f"{porcentaje} % de las salidas programadas.",
