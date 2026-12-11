@@ -1,0 +1,24 @@
+name: asistente-puntualidad
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: src/Docker/Dockerfile
+    image: asistente-puntualidad/api:0.3
+    environment:
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      ENTORNO: ${ENTORNO:-desarrollo}
+    ports:
+      - "8000:8000"
+
+  interfaz:
+    build: ./src/Interfaz
+    image: asistente-puntualidad/interfaz:0.1
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8080:8000"
+    depends_on:
+      api:
+        condition: service_healthy
