@@ -7,3 +7,5 @@ __pycache__
 tests
 docs
 venv-ACCENTURE
+chroma_db
+vectorstore
