@@ -5,8 +5,7 @@ from pathlib import Path
 
 CLAVE_GOOGLE = re.compile(r"AIza[0-9A-Za-z_\-]{35}")
 
-# Reconstruido: el texto de la leccion llego cortado desde aqui hasta ocultar().
-# Nombre en mayusculas que contiene KEY, TOKEN, SECRET o PASSWORD.
+
 NOMBRE = (
     r"(?<![A-Za-z0-9_])"
     r"[A-Z0-9_]*(?:KEY|TOKEN|SECRET|PASSWORD)[A-Z0-9_]*"
@@ -25,8 +24,11 @@ PUBLICAS = ("GPG_KEY=",)
 
 
 def archivos():
+    entornos = {cfg.parent for cfg in Path(".").rglob("pyvenv.cfg")}
     for ruta in Path(".").rglob("*"):
         if any(parte in IGNORAR for parte in ruta.parts):
+            continue
+        if any(entorno in ruta.parents for entorno in entornos):
             continue
         if ruta.is_file() and ruta.name != ".env":
             yield ruta

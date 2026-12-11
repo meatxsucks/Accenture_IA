@@ -132,7 +132,12 @@ Servicio que responde si un recorrido de buses cumple la frecuencia programada, 
 
 - Docker con Compose. Comprueba con `docker compose version`.
 - Los puertos 8000 y 8080 libres en tu equipo. Comprueba con `lsof -i :8000` y `lsof -i :8080`: si no imprimen nada, están libres.
-- Opcional, para los verificadores: Python 3.11 o superior, un entorno virtual activo y las librerías de `src/Docker/requirements-dev.txt` (`pip install -r src/Docker/requirements-dev.txt`).
+- Opcional, para los verificadores: Python 3.11 o superior, un entorno virtual activo y las librerías de `src/Docker/requirements-dev.txt`:
+  ```
+  python3 -m venv .venv
+  source .venv/bin/activate
+  pip install -r src/Docker/requirements-dev.txt
+  ```
 
 ## Configuración
 
