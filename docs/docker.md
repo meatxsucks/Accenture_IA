@@ -1,11 +1,11 @@
 # Servicio de cumplimiento en Docker
 
-Cómo construir, levantar, verificar y detener el contenedor del servicio FastAPI de cumplimiento de frecuencia (`src/FastApi/servicio`). Todos los comandos se ejecutan desde la raíz del repositorio.
+Cómo construir, levantar, verificar y detener el servicio FastAPI de cumplimiento de frecuencia (`src/FastApi/servicio`) junto con su interfaz web, y cómo se verificó la entrega del Gate 3. Todos los comandos se ejecutan desde la raíz del repositorio.
 
 ## Requisitos
 
 - Docker en ejecución: `docker ps` responde sin error.
-- Para los scripts de verificación: el entorno virtual activo (`source venv-ACCENTURE/bin/activate`), que ya trae `httpx2`. Las dependencias de prueba están en `src/Docker/requirements-dev.txt`.
+- Para los scripts de verificación: el entorno virtual activo (`source venv-ACCENTURE/bin/activate`), que ya trae `httpx2`. En un clon nuevo: `python3 -m venv .venv`, `source .venv/bin/activate` y `pip install -r src/Docker/requirements-dev.txt`.
 - El puerto 8000 libre. Si `uvicorn` corre en local, se detiene con Ctrl+C.
 
 ## Archivos
@@ -18,10 +18,12 @@ Cómo construir, levantar, verificar y detener el contenedor del servicio FastAP
 | `src/Docker/requirements-dev.txt` | `-r requirements.txt` más httpx2 y pytest |
 | `src/Docker/verificar_dockerfile.py` | Revisa 7 reglas del Dockerfile sin construirlo |
 | `src/FastApi/verificar_imagen.py` | Arranca la imagen en el puerto 8099 y hace 6 comprobaciones |
-| `src/Docker/buscar_secretos.py` | Busca secretos en archivos, git, `.env.example` y la imagen |
+| `src/Docker/buscar_secretos.py` | Busca secretos en archivos, git, `.env.example` y la imagen; salta cualquier entorno virtual (carpeta con `pyvenv.cfg`) |
 | `compose.yaml` | Levanta la API (puerto 8000) y la interfaz (puerto 8080) |
 | `src/Interfaz/` | Interfaz web mínima que consulta la API: `main.py`, `Dockerfile`, `requirements.txt` |
 | `src/FastApi/verificar_stack.py` | Levanta la composición, hace 7 comprobaciones y la apaga |
+| `src/Docker/verificar_entrega.py` | Revisa la entrega: composición, README, archivos y puertos citados, verificación cruzada y secretos (7 comprobaciones) |
+| `docs/verificacion_cruzada.md` | Registro de la verificación cruzada del despliegue siguiendo solo el README |
 
 El contexto de construcción de la API es la raíz del repositorio. Por eso el Dockerfile se indica con `-f` y el `.dockerignore` está en la raíz. La interfaz se construye solo con lo que hay en `src/Interfaz/`.
 
@@ -71,6 +73,45 @@ PASA  STK-7 se apaga sin dejar restos -> no queda ningun contenedor del proyecto
 
 7 de 7 comprobaciones cumplidas
 ```
+
+Revisión de la entrega completa (también usa `.env.example` y quita las claves exportadas):
+
+```bash
+python src/Docker/verificar_entrega.py
+```
+
+Resultado obtenido:
+
+```
+PASA  ENT-1 composicion con dos servicios -> servicios ['api', 'interfaz'] con depends_on
+PASA  ENT-2 README con las secciones -> las 6 secciones estan
+PASA  ENT-3 variables explicadas -> el README explica ['OPENROUTER_API_KEY', 'GEMINI_API_KEY', 'ENTORNO']
+PASA  ENT-4 archivos citados existen -> existen los 43 archivos que cita
+PASA  ENT-5 puertos documentados -> el README documenta los puertos ['8000', '8080']
+PASA  ENT-6 verificacion cruzada registrada -> 6 criterios y 1 hallazgos
+PASA  ENT-7 sin secretos -> 5 de 5 comprobaciones cumplidas
+
+7 de 7 comprobaciones cumplidas
+```
+
+ENT-6 exige que `docs/verificacion_cruzada.md` tenga los 6 criterios con PASA o FALLA, y que cada FALLA tenga un hallazgo con su decisión.
+
+## Verificación cruzada
+
+El procedimiento de arranque está en la sección Gate 3 del `README.md` (requisitos, configuración, arranque, comprobación, detención y problemas frecuentes). Se probó siguiendo solo ese README, en un clon limpio descargado de GitHub, sin claves exportadas y sin imágenes previas del proyecto. El registro completo está en `docs/verificacion_cruzada.md`.
+
+| Criterio | Resultado |
+|---|---|
+| VC-1 clon limpio | PASA |
+| VC-2 configuración documentada | PASA |
+| VC-3 arranque con un comando | PASA |
+| VC-4 servicios sanos y alcanzables | PASA |
+| VC-5 comportamiento verificable | PASA: la pregunta del 506 dio 80.0 % |
+| VC-6 sin secretos y apagado limpio | FALLA y luego se corrigió |
+
+Hallazgo 1 (aceptado): el README no decía cómo crear el entorno virtual. En el clon se creó un entorno con otro nombre, y SEC-1 revisó sus librerías. La corrección fue doble: el README ahora da el comando `python3 -m venv .venv`, y `buscar_secretos.py` salta cualquier carpeta con `pyvenv.cfg`. Repetida en el mismo clon, la búsqueda de secretos dio 5 de 5.
+
+Fue una autorrevisión hecha el mismo día; así consta en el registro.
 
 Las secciones siguientes levantan solo la API con `docker run`.
 
@@ -176,3 +217,4 @@ Tras cambiar código o el Dockerfile hay que volver a construir y verificar: la 
 | `port is already allocated` | Otro contenedor o el Uvicorn local usa el puerto | Detenerlo, o publicar en otro puerto con `-p 8001:8000` |
 | `pull access denied for asistente-puntualidad/api` | La etiqueta no se construyó en este equipo | `docker images asistente-puntualidad/api` y construir la etiqueta que falta |
 | `No module named 'httpx2'` al correr un script | Entorno virtual inactivo | `source venv-ACCENTURE/bin/activate` |
+| SEC-1 marca valores dentro de `site-packages` | Versión antigua de `buscar_secretos.py`, que solo saltaba `.venv`, `venv` y `venv-ACCENTURE` | Actualizar el repositorio: la versión actual salta cualquier carpeta con `pyvenv.cfg` |
