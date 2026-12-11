@@ -6,6 +6,7 @@ Repositorio del curso, con los dos entregables evaluados:
 |---|---|---|
 | **Gate 1** | Cliente en Python para varios modelos, con reintento, costos, métricas y pruebas | `python src/main.py` (sigue leyendo esta página) |
 | **Gate 2** | Asistente RAG de una tienda con 5 especialistas: logs, trazas, anti-inyección, supervisión humana y matriz de riesgos | Sección [Gate 2](#gate-2-asistente-rag-de-la-tienda) y `docs/gate2_ejecucion.md` |
+| **Gate 3** (en construcción) | Asistente de puntualidad del transporte (buses DTPM): API FastAPI e interfaz web en contenedores | Sección [Gate 3](#gate-3-asistente-de-puntualidad-en-contenedores) |
 
 La primera miniaplicación del programa (Gate 1) es un cliente en Python que envía una pregunta a un modelo de lenguaje a través de su API, le indica con un prompt de sistema cómo debe responder, y procesa la respuesta como JSON para que el código pueda leerla directamente. Se probó con tres modelos (Gemini 3.6 Flash, Deepseek 4.1 Flash y Minimax 3.1 Flash), y la decisión de cuál usar está documentada en `docs/decision-arquitectura.md`.
 
@@ -122,6 +123,68 @@ python -m pytest tests/test_gate2.py -v      # 11 pruebas del Gate 2, con modelo
 ```
 
 La guía completa paso a paso, con la evidencia de cada dimensión de la rúbrica, está en `docs/gate2_ejecucion.md`. Ahí también se explica qué cambiar si no usas DeepSeek o Gemini. La decisión entre RAG, fine-tuning y PEFT está documentada en `docs/decision_personalizacion.md`.
+
+## Gate 3: asistente de puntualidad en contenedores
+
+Servicio que responde si un recorrido de buses cumple la frecuencia programada, con las fuentes que respaldan cada respuesta, y una interfaz web mínima para probarlo. Son dos servicios de Docker Compose: `api` (FastAPI, código en `src/FastApi/servicio`) e `interfaz` (código en `src/Interfaz`). Los datos son simulados. Todos los comandos se ejecutan desde la raíz del repositorio.
+
+## Requisitos
+
+- Docker con Compose. Comprueba con `docker compose version`.
+- Los puertos 8000 y 8080 libres en tu equipo. Comprueba con `lsof -i :8000` y `lsof -i :8080`: si no imprimen nada, están libres.
+- Opcional, para los verificadores: Python 3.11 o superior, un entorno virtual activo y las librerías de `src/Docker/requirements-dev.txt` (`pip install -r src/Docker/requirements-dev.txt`).
+
+## Configuración
+
+1. Copia el archivo de ejemplo: `cp .env.example .env`
+2. Completa los valores en `.env`. El archivo `.env` no se sube a git.
+
+- `OPENROUTER_API_KEY` (secreto, opcional): clave de OpenRouter, con la que se llama a DeepSeek. Se obtiene en openrouter.ai. Puede quedar vacía: el servicio arranca igual y `/salud` dice "sin clave".
+- `GEMINI_API_KEY` (secreto, opcional): la usan los scripts del Gate 1 y del Gate 2; la composición del Gate 3 no la lee. Puede quedar vacía.
+- `ENTORNO` (configuración): `desarrollo` o `produccion`. Por omisión, `desarrollo`.
+
+## Cómo arrancar
+
+```
+docker compose up -d --build
+```
+
+Cuando termine, la solución queda en estas direcciones:
+
+- API y su documentación: http://127.0.0.1:8000/docs
+- Interfaz web: http://127.0.0.1:8080
+
+La interfaz arranca cuando la API está sana, y la llama por la red interna en `http://api:8000`.
+
+## Cómo comprobar que funciona
+
+1. `docker compose ps` debe mostrar `api` e `interfaz` en `healthy` (la interfaz tarda unos segundos más que la API).
+2. `curl -s http://127.0.0.1:8000/salud` debe responder `{"estado":"ok","entorno":"desarrollo","modelo":"sin clave"}`.
+3. Abre http://127.0.0.1:8080, escribe "El 506 de ida cumple en punta manana?" y pulsa Preguntar: debe aparecer "El servicio 506 (ida, punta_manana) cumplio el 80.0 % de las salidas programadas." con las fuentes `programa_operacion` y `posiciones`.
+4. Opcional, con el entorno virtual activo:
+   - `python src/FastApi/verificar_stack.py` levanta la composición, ejecuta la tabla de casos, la apaga y termina con "7 de 7 comprobaciones cumplidas". Antes, apaga lo que levantaste con `docker compose down`, porque usa los mismos puertos.
+   - `python src/Docker/buscar_secretos.py asistente-puntualidad/api:0.3` termina con "5 de 5 comprobaciones cumplidas".
+   - `python src/Docker/verificar_entrega.py` revisa la composición, este README y el registro de la verificación cruzada.
+
+## Cómo detener
+
+```
+docker compose down
+```
+
+Elimina los contenedores y la red; las imágenes quedan para el próximo arranque.
+
+## Problemas frecuentes
+
+- **Bind for 0.0.0.0:8000 failed: port is already allocated** (o `address already in use`). Otro programa o contenedor usa el puerto. Detenlo, o cambia el número de la izquierda en `ports` de `compose.yaml`.
+- **`/salud` dice "configurado" y no pusiste clave en `.env`.** Tu terminal tiene `OPENROUTER_API_KEY` exportada, y Compose la prefiere sobre el `.env`. Ejecuta `unset OPENROUTER_API_KEY GEMINI_API_KEY` y recrea los contenedores con `docker compose up -d`.
+- **`/salud` dice "sin clave" y sí la pusiste.** Las variables se leen al crear el contenedor: recréalo con `docker compose up -d`.
+- **La interfaz responde 502** con `api_no_disponible`. La API no está disponible: mira `docker compose logs api`.
+- **`docker compose ps` muestra un servicio en `unhealthy` o `Exited`.** Mira la causa con `docker compose logs` y el nombre del servicio.
+
+## Verificación cruzada
+
+El registro de la revisión de un par está en `docs/verificacion_cruzada.md`. La guía de operación con más detalle, incluidos los comandos con `docker run`, está en `docs/docker.md`.
 
 ## Estructura de carpetas
 
