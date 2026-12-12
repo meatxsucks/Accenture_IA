@@ -5,10 +5,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY requirements.txt .
+COPY --chmod=755 requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY main.py interfaz/main.py
+COPY --chmod=755 main.py interfaz/main.py
 
 RUN useradd --create-home --uid 10001 app
 USER app

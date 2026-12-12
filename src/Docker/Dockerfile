@@ -5,10 +5,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY src/Docker/requirements.txt .
+COPY --chmod=755 src/Docker/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY src/FastApi/servicio/ servicio/
+COPY --chmod=755 src/FastApi/servicio/ servicio/
 
 RUN useradd --create-home --uid 10001 app
 USER app
