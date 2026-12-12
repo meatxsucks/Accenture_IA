@@ -1,0 +1,21 @@
+name: puntualidad-cadena
+
+services:
+  api:
+    build: .
+    image: puntualidad-cadena/api:0.4
+    environment:
+      ENTORNO: ${ENTORNO:-desarrollo}
+    ports:
+      - "8000:8000"
+
+  interfaz:
+    build: ../src/Interfaz
+    image: puntualidad-cadena/interfaz:0.1
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "8080:8000"
+    depends_on:
+      api:
+        condition: service_healthy

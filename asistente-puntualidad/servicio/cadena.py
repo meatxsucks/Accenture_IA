@@ -4,6 +4,8 @@
 # lectura de SQLite; la API solo necesita lo que devuelve cada funcion.
 import re
 
+from servicio.contratos import Fragmento, exigir
+
 FUENTES = ["programa_operacion", "posiciones"]
 
 SALIDAS = {
@@ -86,6 +88,8 @@ def empaquetar(texto, fragmentos):
 def ejecutar(pregunta, modelo=None):
     modelo = modelo or ModeloSimulado()
     fragmentos = recuperar(pregunta)
+    exigir(list[Fragmento], fragmentos, "recuperar")
     prompt = construir_prompt(pregunta, fragmentos)
     texto = modelo.generar(prompt)
+    exigir(str, texto, "generar")
     return empaquetar(texto, fragmentos)
