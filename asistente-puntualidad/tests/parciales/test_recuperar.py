@@ -1,0 +1,39 @@
+from servicio.cadena import recuperar
+
+
+def test_506_ida_trae_el_cumplimiento_y_las_salidas():
+    fragmentos = recuperar("El 506 de ida cumple en punta mañana?")
+    assert [f["texto"] for f in fragmentos] == [
+        "El servicio 506 (ida, punta_manana) cumplio el 80.0 % "
+        "de las salidas programadas.",
+        "Se observaron 8 de 10 salidas.",
+    ]
+
+
+def test_210_tarde_trae_los_datos_de_la_tarde():
+    fragmentos = recuperar("Como anduvo el 210 en punta tarde?")
+    assert fragmentos[0]["texto"] == (
+        "El servicio 210 (ida, punta_tarde) cumplio el 75.0 % "
+        "de las salidas programadas."
+    )
+
+
+def test_servicio_fuera_del_catalogo_no_trae_nada():
+    assert recuperar("Cual fue el cumplimiento del servicio X99?") == []
+
+
+def test_servicio_sin_datos_en_esa_franja_no_trae_nada():
+    assert recuperar("Como anduvo el 210 en punta manana?") == []
+
+
+def test_no_distingue_mayusculas():
+    assert recuperar("506 REGRESO") == recuperar("506 regreso")
+
+
+def test_contrato_cada_fragmento_tiene_fuente_y_texto():
+    for pregunta in ("506 ida", "506 regreso", "210 tarde"):
+        fragmentos = recuperar(pregunta)
+        assert fragmentos
+        for fragmento in fragmentos:
+            assert set(fragmento) == {"fuente", "texto"}
+            assert all(isinstance(v, str) for v in fragmento.values())
