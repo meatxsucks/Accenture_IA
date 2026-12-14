@@ -29,7 +29,7 @@ def recuperar(pregunta):
     """Devuelve los fragmentos de datos que sirven a la pregunta."""
     consulta = pregunta.lower().replace("ñ", "n")
     codigos = [c for c in re.findall(r"\b\w+\b", consulta) if c in SERVICIOS]
-    if not codigos:
+    if not codigos or "noche" in consulta:
         return []
     servicio = codigos[0]
     sentidos = [
