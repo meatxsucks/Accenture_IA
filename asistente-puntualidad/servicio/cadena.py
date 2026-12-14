@@ -1,7 +1,5 @@
 # Cadena del asistente: recuperar -> construir_prompt -> generar -> empaquetar.
-# Datos simulados del Gate 3: salidas programadas (programa de operacion)
-# y salidas observadas (posiciones GPS). Despues se reemplazan por la
-# lectura de SQLite; la API solo necesita lo que devuelve cada funcion.
+
 import re
 
 from servicio.contratos import Fragmento, exigir
@@ -53,12 +51,12 @@ def recuperar(pregunta):
         },
     ]
 
-
+INSTRUCCION = "Responde usando todo el contexto. Si no alcanza, dilo."
 def construir_prompt(pregunta, fragmentos):
     """Arma el texto que se le entrega al modelo."""
     contexto = "\n".join(f"- {f['texto']}" for f in fragmentos)
     return (
-        "Responde solo con el contexto. Si no alcanza, dilo.\n"
+        f"{INSTRUCCION}\n"
         f"Contexto:\n{contexto}\n"
         f"Pregunta: {pregunta}"
     )
@@ -68,11 +66,13 @@ class ModeloSimulado:
     """Hace de modelo sin red ni clave: usa la primera linea."""
 
     def generar(self, prompt):
-        _, _, resto = prompt.partition("Contexto:\n")
+        instruccion, _, resto = prompt.partition("Contexto:\n")
         contexto, _, _ = resto.partition("\nPregunta:")
         lineas = [
             ln[2:] for ln in contexto.splitlines() if ln[:2] == "- "
         ]
+        if lineas and "todo el contexto" in instruccion:
+            return " ".join(lineas)
         return lineas[0] if lineas else SIN_INFORMACION
 
 

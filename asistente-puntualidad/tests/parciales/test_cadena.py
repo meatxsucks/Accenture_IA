@@ -29,6 +29,6 @@ def test_cadena_completa_con_el_modelo_simulado():
     texto, fuentes = ejecutar(PREGUNTA)
     assert texto == (
         "El servicio 506 (ida, punta_manana) cumplio el 80.0 % "
-        "de las salidas programadas."
+        "de las salidas programadas. Se observaron 8 de 10 salidas."
     )
     assert fuentes == ["programa_operacion", "posiciones"]

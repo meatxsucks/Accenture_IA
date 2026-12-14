@@ -18,3 +18,10 @@ def test_sin_contexto_dice_que_no_encuentra():
 def test_contrato_la_respuesta_es_un_texto():
     for prompt in (CON_CONTEXTO, SIN_CONTEXTO):
         assert isinstance(ModeloSimulado().generar(prompt), str)
+
+
+def test_con_la_instruccion_de_todo_el_contexto_junta_las_lineas():
+    prompt = "Usa todo el contexto.\n" + CON_CONTEXTO
+    assert ModeloSimulado().generar(prompt) == (
+        "El 506 cumplio el 80.0 %. Se observaron 8 de 10 salidas."
+    )
