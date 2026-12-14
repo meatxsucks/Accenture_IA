@@ -41,3 +41,9 @@ def test_contrato_cada_fragmento_tiene_fuente_y_texto():
 
 def test_vuelta_es_lo_mismo_que_regreso():
     assert recuperar("506 vuelta") == recuperar("506 regreso")
+
+
+def test_ida_y_regreso_trae_los_dos_sentidos():
+    assert recuperar("506 ida y regreso") == (
+        recuperar("506 ida") + recuperar("506 regreso")
+    )

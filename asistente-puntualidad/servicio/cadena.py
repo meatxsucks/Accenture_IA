@@ -12,6 +12,7 @@ SALIDAS = {
     ("210", "ida", "punta_tarde"): {"programadas": 12, "observadas": 9},
 }
 SERVICIOS = {servicio for servicio, _, _ in SALIDAS}
+SENTIDOS = {"ida": ("ida",), "regreso": ("regreso", "vuelta")}
 
 SIN_INFORMACION = "No encuentro ese servicio o no tiene datos en esa franja."
 
@@ -31,25 +32,32 @@ def recuperar(pregunta):
     if not codigos:
         return []
     servicio = codigos[0]
-    sentido = "regreso" if "regreso" in consulta or "vuelta" in consulta else "ida"
-    franja = "punta_tarde" if "tarde" in consulta else "punta_manana"
-    resultado = cumplimiento(servicio, sentido, franja)
-    if resultado is None:
-        return []
-    porcentaje, _ = resultado
-    salidas = SALIDAS[(servicio, sentido, franja)]
-    return [
-        {
-            "fuente": "programa_operacion",
-            "texto": f"El servicio {servicio} ({sentido}, {franja}) cumplio el "
-            f"{porcentaje} % de las salidas programadas.",
-        },
-        {
-            "fuente": "posiciones",
-            "texto": f"Se observaron {salidas['observadas']} de "
-            f"{salidas['programadas']} salidas.",
-        },
+    sentidos = [
+        sentido
+        for sentido, palabras in SENTIDOS.items()
+        if any(p in consulta for p in palabras)
     ]
+    franja = "punta_tarde" if "tarde" in consulta else "punta_manana"
+    fragmentos = []
+    for sentido in sentidos or ["ida"]:
+        resultado = cumplimiento(servicio, sentido, franja)
+        if resultado is None:
+            continue
+        porcentaje, _ = resultado
+        salidas = SALIDAS[(servicio, sentido, franja)]
+        fragmentos += [
+            {
+                "fuente": "programa_operacion",
+                "texto": f"El servicio {servicio} ({sentido}, {franja}) cumplio el "
+                f"{porcentaje} % de las salidas programadas.",
+            },
+            {
+                "fuente": "posiciones",
+                "texto": f"Se observaron {salidas['observadas']} de "
+                f"{salidas['programadas']} salidas.",
+            },
+        ]
+    return fragmentos
 
 INSTRUCCION = "Responde usando todo el contexto. Si no alcanza, dilo."
 def construir_prompt(pregunta, fragmentos):
