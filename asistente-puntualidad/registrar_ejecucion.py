@@ -63,7 +63,8 @@ def commit_del_codigo():
     if codigo != 0:
         return "sin repositorio git"
     _, cambios = comando(
-        "git", "status", "--porcelain", "--", ".", f":!{REGISTRO}"
+        "git", "status", "--porcelain", "--",
+        ".", "../src/Interfaz", f":!{REGISTRO}",
     )
     estado = "con cambios sin confirmar" if cambios else "sin cambios"
     return f"{hash_corto} ({estado})"
