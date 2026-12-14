@@ -37,3 +37,7 @@ def test_contrato_cada_fragmento_tiene_fuente_y_texto():
         for fragmento in fragmentos:
             assert set(fragmento) == {"fuente", "texto"}
             assert all(isinstance(v, str) for v in fragmento.values())
+
+
+def test_vuelta_es_lo_mismo_que_regreso():
+    assert recuperar("506 vuelta") == recuperar("506 regreso")

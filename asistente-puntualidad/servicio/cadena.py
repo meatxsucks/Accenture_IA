@@ -33,7 +33,7 @@ def recuperar(pregunta):
     if not codigos:
         return []
     servicio = codigos[0]
-    sentido = "regreso" if "regreso" in consulta else "ida"
+    sentido = "regreso" if "regreso" in consulta or "vuelta" in consulta else "ida"
     franja = "punta_tarde" if "tarde" in consulta else "punta_manana"
     resultado = cumplimiento(servicio, sentido, franja)
     if resultado is None:
