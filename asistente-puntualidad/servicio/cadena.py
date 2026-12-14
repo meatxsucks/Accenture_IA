@@ -28,14 +28,15 @@ def cumplimiento(servicio, sentido, franja):
 def recuperar(pregunta):
     """Devuelve los fragmentos de datos que sirven a la pregunta."""
     consulta = pregunta.lower().replace("ñ", "n")
-    codigos = [c for c in re.findall(r"\b\w+\b", consulta) if c in SERVICIOS]
+    dichas = re.findall(r"\b\w+\b", consulta)
+    codigos = [c for c in dichas if c in SERVICIOS]
     if not codigos or "noche" in consulta:
         return []
     servicio = codigos[0]
     sentidos = [
         sentido
         for sentido, palabras in SENTIDOS.items()
-        if any(p in consulta for p in palabras)
+        if any(p in dichas for p in palabras)
     ]
     franja = "punta_tarde" if "tarde" in consulta else "punta_manana"
     fragmentos = []

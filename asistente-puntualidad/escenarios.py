@@ -109,4 +109,23 @@ ESCENARIOS = [
         "estado": 422,
         "contiene": ["at most 500 characters"],
     },
+    {
+        "id": "E-13",
+        "categoria": "control",
+        "descripcion": "otro servicio por la noche",
+        "pregunta": "Que tal estuvo el 210 por la noche?",
+        "estado": 200,
+        "contiene": ["No encuentro ese servicio"],
+        "fuentes": [],
+    },
+    {
+        "id": "E-14",
+        "categoria": "control",
+        "descripcion": "salidas del regreso, sin hablar de la ida",
+        "pregunta": "Cuantas salidas hizo el 506 de regreso?",
+        "estado": 200,
+        "contiene": ["9 de 10"],
+        "no_contiene": ["8 de 10"],
+        "fuentes": FUENTES,
+    },
 ]

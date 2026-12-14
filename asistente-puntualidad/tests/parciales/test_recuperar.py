@@ -50,3 +50,6 @@ def test_ida_y_regreso_trae_los_dos_sentidos():
 
 def test_la_noche_no_tiene_datos():
     assert recuperar("Como anduvo el 506 en la noche?") == []
+
+def test_salidas_no_se_confunde_con_ida():
+    assert recuperar("salidas 506 regreso") == recuperar("506 regreso")
