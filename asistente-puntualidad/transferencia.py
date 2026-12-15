@@ -73,7 +73,7 @@ OBSERVACIONES = [
         "causa": "documentacion",
         "arreglo": "El rechazo por seguridad se muestra con el "
         "ejemplo E-08.",
-        "verificacion": ("docs/api.md", "E-99"),
+        "verificacion": ("docs/api.md", "E-08"),
         "estado": "resuelta",
     },
     {
@@ -86,7 +86,7 @@ OBSERVACIONES = [
         "causa": "producto",
         "arreglo": "Se declara como limitacion: los datos son un solo "
         "periodo sintetico y la pregunta no filtra por fecha.",
-        "ref": "pendiente",
+        "ref": "LIM-02",
         "estado": "declarada",
     },
     {
