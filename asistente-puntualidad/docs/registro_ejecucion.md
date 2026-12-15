@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-15 02:06:54 |
-| Commit del código | ad250db (sin cambios) |
+| Fecha (UTC) | 2026-12-15 02:26:31 |
+| Commit del código | af95a27 (sin cambios) |
 | Python | 3.14.10 (equipo local) |
 | Imágenes | puntualidad-cadena/api:0.4 (healthy), puntualidad-cadena/interfaz:0.1 (healthy) |
 
@@ -23,7 +23,7 @@
 ## Resultados
 
 - Escenarios: 14 de 14 cumplidos (por la interfaz).
-- Pruebas automáticas: 68 pasan, 0 fallan.
+- Pruebas automáticas: 76 pasan, 0 fallan.
 - Ajustes: 6 iteraciones, 5 conservadas (ver docs/bitacora_ajustes.md).
 
 | Escenario | Categoría | Resultado |
