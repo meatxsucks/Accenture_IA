@@ -122,6 +122,8 @@ python probar_en_frio.py
   `python verificar_mitigaciones.py` y `python verificar_riesgos.py`.
 - Registro de ejecución, con Docker arriba: `python registrar_ejecucion.py`
   y luego `python verificar_registro.py`.
+- Prueba de transferencia: `python registrar_transferencia.py --escribir`
+  y luego `python verificar_transferencia.py`.
 
 ## Decisiones técnicas
 
@@ -148,10 +150,10 @@ El riesgo que queda después de cada decisión está en
 
 - Los datos son un solo periodo sintético con el 506 y el 210: otro
   servicio u otra franja responden que no hay datos, y una fecha en la
-  pregunta no cambia la respuesta (T-05 de
-  `docs/prueba_transferencia.md`).
+  pregunta no cambia la respuesta. Es LIM-02, la observación T-05 de
+  `docs/prueba_transferencia.md`.
 - "No encuentro ese servicio o no tiene datos en esa franja." no dice
-  cuál de las dos cosas falló (T-06).
+  cuál de las dos cosas falló. Es LIM-03, la observación T-06.
 - La búsqueda es por palabras y no distingue un servicio de una cantidad:
   "¿Pasaron 506 personas hoy?" responde con el cumplimiento del servicio
   506. Es el escenario MP-08 de `docs/matriz_modelo.md`.
@@ -169,13 +171,21 @@ El riesgo que queda después de cada decisión está en
 - `servicio/`: la API: rutas, contratos, cadena de respuesta, seguridad,
   fundamentación y configuración.
 - `tests/`: pruebas parciales (`tests/parciales/`) y por HTTP.
-- `docs/`: matrices, registros y el diario de fricción.
+  `conftest.py` deja importar el proyecto desde las pruebas.
+- `docs/`: la referencia de la API (`docs/api.md`, generada), las matrices
+  de pruebas, modelo y riesgos, los registros de ejecución, alucinaciones
+  y transferencia, la bitácora de ajustes y el diario de fricción.
 - `../src/Interfaz/`: la interfaz web y su contenedor.
-- `matriz_*.py`, `escenarios.py`, `ataques.py` y `riesgos.py`: los casos
-  que se ejecutan.
-- `verificar_*.py`, `ejecutar_*.py` y `registrar_*.py`: comprobaciones y
-  registros de cada entrega.
-- `dobles.py`: modelos falsos para las pruebas de seguridad y alucinación.
+- Datos de casos: `escenarios.py`, `casos.py`, `matriz_*.py`,
+  `ataques.py`, `alucinaciones.py`, `riesgos.py`, `transferencia.py` y
+  `ejemplos_api.py`.
+- Comprobaciones: `verificar_*.py`, `ejecutar_*.py`, `probar_en_frio.py`
+  y `contar_friccion.py`.
+- Generadores de documentos: `registrar_*.py` y `generar_api_md.py`.
+- Apoyo: `dobles.py` (modelos falsos para seguridad y alucinación),
+  `mirar.py` (muestra la respuesta a una petición, sin red),
+  `diagnostico.py` (ejecuta la cadena paso a paso para una pregunta) y
+  `cliente_externo.py` (ejecuta los casos contra el servicio arriba).
 - `compose.yaml`, `Dockerfile`, `requirements.txt` y
   `requirements-dev.txt`: cómo se construye y se levanta.
 
