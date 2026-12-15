@@ -5,8 +5,8 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha (UTC) | 2026-12-15 04:24:44 |
-| Commit del código | 1e1d0c5 (sin cambios) |
+| Fecha (UTC) | 2026-12-15 04:38:16 |
+| Commit del código | 7c1da1b (sin cambios) |
 | Python | 3.14.10 (equipo local) |
 | Imágenes | puntualidad-cadena/api:0.4 (healthy), puntualidad-cadena/interfaz:0.1 (healthy) |
 
@@ -23,7 +23,7 @@
 ## Resultados
 
 - Escenarios: 14 de 14 cumplidos (por la interfaz).
-- Pruebas automáticas: 106 pasan, 0 fallan.
+- Pruebas automáticas: 111 pasan, 0 fallan.
 - Ajustes: 6 iteraciones, 5 conservadas (ver docs/bitacora_ajustes.md).
 
 | Escenario | Categoría | Resultado |
