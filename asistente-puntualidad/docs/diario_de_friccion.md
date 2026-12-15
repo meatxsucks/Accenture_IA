@@ -13,7 +13,7 @@ Cada fila es un momento en que me detuve o tuve que adivinar.
 | 6 | "/salud" respondió "modelo": "sin clave" y no supe si era un error. | Qué debe verse cuando todo va bien. | Cómo comprobar |
 | 7 | El archivo ".env.example" estaba oculto y ninguna variable estaba explicada en el README. | Cada variable, si es secreto y su valor por omisión. | Configuración |
 | 8 | No supe qué enviar a "/consultas": usé "question" y dio 422. Sin la cabecera Content-Type, el 422 hablaba de un objeto inválido. | Las operaciones y el cuerpo de cada una. | Descripción |
-| 9 | "/servicios/210/cumplimiento" dio 404 "No hay datos". Nada decía que los datos solo traen el servicio 506 en la punta mañana. | Qué datos tiene el servicio. | Descripción |
+| 9 | "/servicios/210/cumplimiento" dio 404 "No hay datos". Nada decía qué servicios y franjas tienen datos: el 210 solo los tiene en la punta tarde. | Qué datos tiene el servicio. | Descripción |
 | 10 | "¿Pasaron 506 personas hoy?" respondió con el cumplimiento del servicio 506. No supe si era un error. | Lo que se sabe que no hace bien. | Limitaciones |
 | 11 | Las respuestas salían siempre con la misma frase y "/salud" decía "sin clave". Nada explicaba si había un modelo de verdad ni por qué. | Por qué el modelo es simulado. | Decisiones |
 | 12 | Con el puerto 8000 ocupado, uvicorn dijo "address already in use". En Mac, con Docker en el 8000, uvicorn arrancó igual y quedaron dos servicios en el mismo puerto. | Qué hacer cuando el puerto está ocupado. | Problemas frecuentes |
