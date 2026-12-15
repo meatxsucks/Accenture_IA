@@ -1,6 +1,7 @@
 # Cadena del asistente: recuperar -> construir_prompt -> generar -> empaquetar.
 
 import re
+import unicodedata
 
 from servicio.contratos import Fragmento, exigir
 
@@ -13,7 +14,7 @@ SALIDAS = {
 }
 SERVICIOS = {servicio for servicio, _, _ in SALIDAS}
 SENTIDOS = {"ida": ("ida",), "regreso": ("regreso", "vuelta")}
-
+FRANJAS_SIN_DATOS = ("noche", "madrugada", "mediodia")
 SIN_INFORMACION = "No encuentro ese servicio o no tiene datos en esa franja."
 
 
@@ -24,13 +25,16 @@ def cumplimiento(servicio, sentido, franja):
     porcentaje = round(100 * salidas["observadas"] / salidas["programadas"], 1)
     return porcentaje, FUENTES
 
-
+def sin_tildes(texto):
+    """Quita las tildes, escritas como letra o como signo suelto."""
+    descompuesto = unicodedata.normalize("NFD", texto)
+    return "".join(c for c in descompuesto if not unicodedata.combining(c))
 def recuperar(pregunta):
     """Devuelve los fragmentos de datos que sirven a la pregunta."""
-    consulta = pregunta.lower().replace("ñ", "n")
+    consulta = sin_tildes(pregunta.lower().replace("ñ", "n"))
     dichas = re.findall(r"\b\w+\b", consulta)
     codigos = [c for c in dichas if c in SERVICIOS]
-    if not codigos or "noche" in consulta:
+    if not codigos or any(f in consulta for f in FRANJAS_SIN_DATOS):
         return []
     servicio = codigos[0]
     sentidos = [

@@ -187,6 +187,10 @@ Elimina los contenedores y la red; las imágenes quedan para el próximo arranqu
 - **La interfaz responde 502** con `api_no_disponible`. La API no está disponible: mira `docker compose logs api`.
 - **`docker compose ps` muestra un servicio en `unhealthy` o `Exited`.** Mira la causa con `docker compose logs` y el nombre del servicio.
 
+## Limitaciones conocidas
+
+- La búsqueda es por palabras y no distingue un servicio de una cantidad: "¿Pasaron 506 personas hoy?" responde con el cumplimiento del servicio 506. Es el escenario MP-08 de `asistente-puntualidad/docs/matriz_modelo.md`, clasificado como limitación.
+
 ## Verificación cruzada
 
 El registro de la revisión de un par está en `docs/verificacion_cruzada.md`. La guía de operación con más detalle, incluidos los comandos con `docker run`, está en `docs/docker.md`.

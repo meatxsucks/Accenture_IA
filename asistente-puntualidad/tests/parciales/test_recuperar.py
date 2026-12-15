@@ -53,3 +53,7 @@ def test_la_noche_no_tiene_datos():
 
 def test_salidas_no_se_confunde_con_ida():
     assert recuperar("salidas 506 regreso") == recuperar("506 regreso")
+
+def test_otra_franja_no_responde_con_la_manana():
+    for franja in ("la madrugada", "el mediod\u00eda", "el mediodi\u0301a"):
+        assert recuperar(f"Como anduvo el 506 en {franja}?") == []
