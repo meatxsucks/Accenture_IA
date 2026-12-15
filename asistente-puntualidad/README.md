@@ -10,13 +10,16 @@ servicio arriba:
 
 - `GET /salud`: dice si el servicio está listo, el entorno y si hay clave
   de modelo.
-- `POST /consultas`: recibe `{"pregunta": "..."}`, de 1 a 500 caracteres,
+- `POST /consultas`: recibe `{"pregunta": "..."}`, de 3 a 500 caracteres,
   y devuelve `{"respuesta": "...", "fuentes": [...]}`. Las fuentes son las
   tablas `programa_operacion` y `posiciones`.
 - `GET /servicios/{codigo}/cumplimiento`: porcentaje de salidas observadas
   sobre las programadas. El código lleva hasta 6 letras o números. Acepta
   `sentido` (ida o regreso) y `franja` (punta_manana o punta_tarde). Un
   servicio sin datos responde 404 con `"codigo": "no_encontrado"`.
+
+El detalle de cada operación, con ejemplos ejecutados contra el servicio,
+está en `docs/api.md`.
 
 ## Requisitos
 
@@ -112,6 +115,9 @@ python probar_en_frio.py
 - `probar_en_frio.py`: clona el repositorio, sigue la instalación y el
   arranque de este README y hace una consulta. Necesita todo guardado en
   git y el puerto 8000 libre.
+- `python generar_api_md.py --comprobar`: falla si `docs/api.md` ya no
+  coincide con lo que el servicio devuelve. Se regenera con
+  `python generar_api_md.py`.
 - Modelo y seguridad: `python ejecutar_matriz.py`,
   `python verificar_mitigaciones.py` y `python verificar_riesgos.py`.
 - Registro de ejecución, con Docker arriba: `python registrar_ejecucion.py`
