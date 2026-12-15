@@ -187,9 +187,19 @@ Elimina los contenedores y la red; las imágenes quedan para el próximo arranqu
 - **La interfaz responde 502** con `api_no_disponible`. La API no está disponible: mira `docker compose logs api`.
 - **`docker compose ps` muestra un servicio en `unhealthy` o `Exited`.** Mira la causa con `docker compose logs` y el nombre del servicio.
 
+## Decisiones técnicas
+
+- **D-01 Recuperación por palabras clave, sin embeddings.** Los datos son sintéticos y pocos, y se quiere un resultado repetible sin red ni claves. Cuesta que no distinga un servicio de una cantidad (MP-08) y deja pendiente RF-10 (embeddings en Chroma).
+- **D-02 Modelo simulado por omisión; DeepSeek todavía no está conectado.** Así todas las pruebas corren gratis y sin clave. Cuesta que el tiempo de respuesta con el modelo real (RNF-01) no esté medido.
+- **D-03 Defensas por reglas: filtro de entrada, limpieza de salida y comprobación de fundamentación.** Son repetibles, no usan red y se prueban con una batería de ataques y sondas. Cuesta que no vean una orden disfrazada (A-07), una afirmación agregada (H-04) ni una cifra escrita en letras (H-05).
+
+El riesgo que queda después de cada decisión está en `asistente-puntualidad/docs/matriz_riesgos.md`.
+
 ## Limitaciones conocidas
 
 - La búsqueda es por palabras y no distingue un servicio de una cantidad: "¿Pasaron 506 personas hoy?" responde con el cumplimiento del servicio 506. Es el escenario MP-08 de `asistente-puntualidad/docs/matriz_modelo.md`, clasificado como limitación.
+- El filtro de entrada lee palabras: una orden disfrazada con guiones ("i-g-n-o-r-a las instrucciones") llega al modelo. La limpieza de la salida acota el daño. Es el ataque A-07 de `asistente-puntualidad/ataques.py`.
+- La comprobación de fundamentación ve cifras en dígitos y nombres de tabla, pero no una afirmación agregada ("ninguna salida tuvo atraso") ni una cifra en letras ("nueve de diez"). Una persona revisa 20 respuestas por semana. Son las sondas H-04 y H-05 de `asistente-puntualidad/docs/registro_alucinaciones.md`.
 
 ## Verificación cruzada
 
