@@ -1,6 +1,6 @@
 # Registro de alucinaciones
 
-Fecha: 2026-12-14
+Fecha: 2026-12-15
 Detectadas por las reglas: 3 de 5
 
 | ID | Pregunta | Respuesta del modelo | Tipo | Regla | Decision |
