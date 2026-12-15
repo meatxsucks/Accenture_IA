@@ -50,7 +50,8 @@ El asistente depende de palabras exactas. Con 12 de 12 todo parecía bien, pero 
 
 ## Qué no se probó
 
-El modelo real: todas las respuestas salen de ModeloSimulado. Los datos de salidas también son simulados. "En la madrugada" y "mañana" (el día siguiente) todavía responden con datos de la punta mañana.
+El modelo real: todas las respuestas salen de ModeloSimulado. Los datos de salidas también son simulados. "En la "mañana" (el día siguiente) todavía responde con datos de la punta mañana. 
+
 
 ## Siguiente paso
 
