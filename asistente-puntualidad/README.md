@@ -2,8 +2,8 @@
 
 Servicio que responde si un bus cumplió la frecuencia programada, con las
 tablas que respaldan cada respuesta, y una interfaz web mínima para
-probarlo. Los datos son sintéticos: traen el servicio 506, ida y regreso,
-en la punta mañana.
+probarlo. Los datos son sintéticos: solo existen el servicio 506 (ida y
+regreso, punta mañana) y el 210 (ida, punta tarde).
 
 Tiene tres operaciones, documentadas en http://127.0.0.1:8000/docs con el
 servicio arriba:
@@ -146,8 +146,12 @@ El riesgo que queda después de cada decisión está en
 
 ## Limitaciones conocidas
 
-- Los datos solo traen el 506 en la punta mañana: otro servicio u otra
-  franja responden que no hay datos.
+- Los datos son un solo periodo sintético con el 506 y el 210: otro
+  servicio u otra franja responden que no hay datos, y una fecha en la
+  pregunta no cambia la respuesta (T-05 de
+  `docs/prueba_transferencia.md`).
+- "No encuentro ese servicio o no tiene datos en esa franja." no dice
+  cuál de las dos cosas falló (T-06).
 - La búsqueda es por palabras y no distingue un servicio de una cantidad:
   "¿Pasaron 506 personas hoy?" responde con el cumplimiento del servicio
   506. Es el escenario MP-08 de `docs/matriz_modelo.md`.
@@ -188,5 +192,7 @@ El riesgo que queda después de cada decisión está en
   `requirements.txt`; las pruebas necesitan `requirements-dev.txt`.
 - **422 que nombra el campo "cuerpo".** A curl le falta la cabecera de
   JSON (`-H "Content-Type: application/json"`).
+- **curl falla en Windows PowerShell.** Escribe curl.exe en lugar de curl,
+  o usa el ejemplo en Python que `docs/api.md` trae junto a cada curl.
 - **"No module named 'servicio'".** El comando no se ejecutó desde la
   carpeta asistente-puntualidad o el entorno no está activo.

@@ -14,7 +14,8 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from ejemplos_api import EJEMPLOS
+from ejemplos_api import EJEMPLOS, SALUD_CAMPOS
+from servicio.cadena import SALIDAS
 from servicio.main import app
 
 SALIDA = Path("docs/api.md")
@@ -51,6 +52,43 @@ def curl(ej):
     return orden
 
 
+def python_de(ej):
+    """El mismo ejemplo como una linea de Python."""
+    url = f"{BASE}{ej['ruta']}"
+    if "json" in ej:
+        llamada = f"httpx2.post('{url}', json={ej['json']!r})"
+    else:
+        llamada = f"httpx2.get('{url}')"
+    return (
+        'python -c "import httpx2; '
+        f'r = {llamada}; print(r.status_code, r.json())"'
+    )
+
+
+def datos_extra(ruta):
+    """Tablas que el contrato no tiene y quien usa la API necesita."""
+    if ruta == "/salud":
+        lineas = ["**Campos de la respuesta**", ""]
+        lineas.append("| Campo | Significado |")
+        lineas.append("|-------|-------------|")
+        for nombre, texto in SALUD_CAMPOS.items():
+            lineas.append(f"| `{nombre}` | {texto} |")
+        return lineas + [""]
+    if ruta.startswith("/servicios/"):
+        lineas = ["**Datos que existen (sinteticos)**", ""]
+        lineas += [
+            "| Servicio | Sentido | Franja | Programadas | Observadas |",
+            "|----------|---------|--------|-------------|------------|",
+        ]
+        for (servicio, sentido, franja), n in SALIDAS.items():
+            lineas.append(
+                f"| `{servicio}` | {sentido} | {franja} | "
+                f"{n['programadas']} | {n['observadas']} |"
+            )
+        return lineas + ["", "Cualquier otra combinacion da 404.", ""]
+    return []
+
+
 def ejecutar(cliente, ej):
     r = cliente.request(ej["metodo"], ej["ruta"], json=ej.get("json"))
     return r.status_code, r.json()
@@ -71,6 +109,12 @@ def seccion_ejemplo(cliente, ej):
         "",
         "```",
         curl(ej),
+        "```",
+        "",
+        "En Windows PowerShell, o si prefieres Python:",
+        "",
+        "```",
+        python_de(ej),
         "```",
         "",
         f"Respuesta: estado **{estado}**.",
@@ -120,7 +164,9 @@ def seccion_operacion(cliente, spec, metodo, ruta, op):
     for codigo, r in op["responses"].items():
         texto = CORRECTA if codigo == "200" else r["description"]
         lineas.append(f"| {codigo} | {texto} |")
-    lineas += ["", "**Ejemplos**", ""]
+    lineas.append("")
+    lineas += datos_extra(ruta)
+    lineas += ["**Ejemplos**", ""]
     for ej in EJEMPLOS:
         es_esta = ej["metodo"] == metodo.upper()
         if es_esta and ruta_de(ej["ruta"]) == ruta:
